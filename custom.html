@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom — configure your clear PVC opening | AILISI</title>
+<meta name="description" content="Set your opening width and drop. The AILISI configurator splits it into clear PVC panels, counts the zip joiners and writes a specification you can send straight to the factory.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="index.html">AILISI<span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="products.html" data-en="Blinds" data-zh="透明帘">Blinds</a>
+      <a href="system.html" data-en="The system" data-zh="拼接系统">The system</a>
+      <a href="applications.html" data-en="Applications" data-zh="应用场景">Applications</a>
+      <a href="custom.html" class="on" data-en="Custom" data-zh="定制">Custom</a>
+      <a href="factory.html" data-en="Factory" data-zh="工厂">Factory</a>
+      <a href="contact.html" data-en="Contact" data-zh="联系">Contact</a>
+    </nav>
+    <div class="hd-right">
+      <div class="hd-lang"><button id="btnEn" class="active" onclick="setLang('en')">EN</button><button id="btnZh" onclick="setLang('zh')">中文</button></div>
+      <a class="hd-mail" href="mailto:ailisi-2007@163.com">ailisi-2007@163.com</a>
+      <a class="btn btn-sm" href="#configurator" data-en="Start here" data-zh="开始配置">Start here</a>
+      <button class="burger" id="burger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <a class="m-link" href="index.html" data-en="Home" data-zh="首页">Home</a>
+  <a class="m-link" href="products.html" data-en="Blinds" data-zh="透明帘">Blinds</a>
+  <a class="m-link" href="system.html" data-en="The system" data-zh="拼接系统">The system</a>
+  <a class="m-link" href="applications.html" data-en="Applications" data-zh="应用场景">Applications</a>
+  <a class="m-link" href="custom.html" data-en="Custom" data-zh="定制">Custom</a>
+  <a class="m-link" href="factory.html" data-en="Factory" data-zh="工厂">Factory</a>
+  <a class="m-link" href="contact.html" data-en="Contact" data-zh="联系">Contact</a>
+  <div class="langrow"><button id="mBtnEn" class="active" onclick="setLang('en')">EN</button><button id="mBtnZh" onclick="setLang('zh')">中文</button></div>
+  <div class="mmenu-foot">ailisi-2007@163.com<br>+86 138 6791 1585<br>Jinhua, Zhejiang, China</div>
+</div>
+
+<main>
+
+<section class="phero">
+  <img class="hero-img" src="assets/media/g02_terrace_shade.webp" alt="Terrace enclosed with clear panels at golden hour">
+  <div class="hero-shade"></div>
+  <div class="container phero-in">
+    <p class="caps" data-en="Made to measure" data-zh="按尺寸定制">Made to measure</p>
+    <h1 class="xl" data-en="Your opening,<br>split into panels." data-zh="你的开口，<br>分片而成。">Your opening,<br>split into panels.</h1>
+    <p class="subline" data-en="Set the width and the drop. The configurator divides the opening into panels, counts the zip joiners and writes the specification you can send straight to the factory." data-zh="设定宽度与高度。配置器自动分片、计算连接件数量，并生成可直接发给工厂的规格说明。">Set the width and the drop. The configurator divides the opening into panels, counts the zip joiners and writes the specification you can send straight to the factory.</p>
+  </div>
+</section>
+
+<div class="crumb"><div class="container crumb-in">
+  <a href="index.html" data-en="Home" data-zh="首页">Home</a><span class="sep">/</span><span class="here" data-en="Custom" data-zh="定制">Custom</span>
+</div></div>
+
+<section class="sec paper" id="configurator">
+  <div class="container">
+    <div class="scenes-head reveal" style="margin-bottom:clamp(26px,3vw,40px)">
+      <div>
+        <p class="caps" data-en="Configurator" data-zh="配置器">Configurator</p>
+        <h2 class="h2" data-en="Five steps to a specification." data-zh="五步，得到一份规格。">Five steps to a specification.</h2>
+      </div>
+      <p data-en="Nothing here is a catalogue size. Your opening decides the panel widths, and the panel widths decide how many joiners travel with the set." data-zh="这里没有“标准尺寸”。开口尺寸决定分片宽度，分片宽度决定这一套要配几条连接件。">Nothing here is a catalogue size. Your opening decides the panel widths, and the panel widths decide how many joiners travel with the set.</p>
+    </div>
+
+    <div class="cfg">
+      <div class="cfg-main">
+
+        <!-- 01 -->
+        <div class="cfg-step">
+          <div class="sn"><b>01</b><h3 data-en="Where it goes" data-zh="安装位置">Where it goes</h3><em data-en="sets a starting size" data-zh="给出起始尺寸">sets a starting size</em></div>
+          <div class="chips" data-group="space">
+            <button class="chip on" data-val="patio" data-w="4.40" data-h="2.60"><span data-en="Patio &amp; deck" data-zh="露台与平台">Patio &amp; deck</span></button>
+            <button class="chip" data-val="balcony" data-w="3.00" data-h="2.30"><span data-en="Balcony" data-zh="阳台">Balcony</span></button>
+            <button class="chip" data-val="cafe" data-w="6.60" data-h="2.40"><span data-en="Café frontage" data-zh="咖啡馆外摆">Café frontage</span></button>
+            <button class="chip" data-val="door" data-w="1.00" data-h="2.10"><span data-en="Doorway" data-zh="门洞">Doorway</span></button>
+            <button class="chip" data-val="window" data-w="3.30" data-h="2.70"><span data-en="Window bank" data-zh="整排窗户">Window bank</span></button>
+          </div>
+        </div>
+
+        <!-- 02 -->
+        <div class="cfg-step">
+          <div class="sn"><b>02</b><h3 data-en="The opening" data-zh="开口尺寸">The opening</h3><em data-en="outside face to outside face" data-zh="外框到外框">outside face to outside face</em></div>
+          <div class="srow">
+            <label for="rW" data-en="Width" data-zh="宽度">Width</label>
+            <input type="range" id="rW" min="0.9" max="9" step="0.05" value="4.40">
+            <output id="oW">4.40 m</output>
+          </div>
+          <div class="srow">
+            <label for="rH" data-en="Drop" data-zh="高度">Drop</label>
+            <input type="range" id="rH" min="1" max="3.2" step="0.05" value="2.60">
+            <output id="oH">2.60 m</output>
+          </div>
+
+          <div class="elev">
+            <svg id="elev" viewBox="0 106 620 258" role="img" aria-label="Front elevation of your opening"></svg>
+            <div class="elev-cap">
+              <span data-en="Front elevation — panels to scale" data-zh="正立面——按比例分片">Front elevation — panels to scale</span>
+              <span id="elevCap">4 panels · 3 joiners</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 -->
+        <div class="cfg-step">
+          <div class="sn"><b>03</b><h3 data-en="Film" data-zh="膜材">Film</h3><em data-en="0.7 mm as standard" data-zh="标准 0.7 毫米">0.7 mm as standard</em></div>
+          <div class="chips" data-group="film">
+            <button class="chip on" data-val="clear"><span data-en="0.7 mm clear PVC" data-zh="0.7 毫米透明 PVC">0.7 mm clear PVC</span></button>
+            <button class="chip" data-val="mesh"><span data-en="Clear panel + insect mesh" data-zh="透明帘 + 防蚊网">Clear panel + insect mesh</span></button>
+          </div>
+        </div>
+
+        <!-- 04 -->
+        <div class="cfg-step">
+          <div class="sn"><b>04</b><h3 data-en="Finish &amp; fixing" data-zh="颜色与固定">Finish &amp; fixing</h3><em data-en="matched to your frame" data-zh="与边框匹配">matched to your frame</em></div>
+          <div class="chips" data-group="colour" style="margin-bottom:10px">
+            <button class="chip on" data-val="anthracite"><i class="sw" style="background:#3a3f45"></i><span data-en="Anthracite" data-zh="深灰">Anthracite</span></button>
+            <button class="chip" data-val="black"><i class="sw" style="background:#1b1b1b"></i><span data-en="Black" data-zh="黑色">Black</span></button>
+            <button class="chip" data-val="white"><i class="sw" style="background:#f1efe8"></i><span data-en="White" data-zh="白色">White</span></button>
+          </div>
+          <div class="chips" data-group="mount">
+            <button class="chip on" data-val="ceiling"><span data-en="Ceiling recess" data-zh="吸顶安装">Ceiling recess</span></button>
+            <button class="chip" data-val="face"><span data-en="Face fix" data-zh="表面固定">Face fix</span></button>
+          </div>
+        </div>
+
+        <!-- 05 -->
+        <div class="cfg-step" style="border-bottom:0">
+          <div class="sn"><b>05</b><h3 data-en="Who should quote it" data-zh="报价给谁">Who should quote it</h3><em data-en="so we can answer" data-zh="方便我们回复">so we can answer</em></div>
+          <div class="f-grid">
+            <div class="field"><label for="cName" data-en="Name" data-zh="姓名">Name <em>*</em></label><input id="cName" type="text" autocomplete="name"></div>
+            <div class="field"><label for="cEmail" data-en="Email" data-zh="邮箱">Email <em>*</em></label><input id="cEmail" type="email" autocomplete="email"></div>
+            <div class="field"><label for="cCompany" data-en="Company" data-zh="公司">Company</label><input id="cCompany" type="text" autocomplete="organization"></div>
+            <div class="field"><label for="cCountry" data-en="Country" data-zh="国家">Country</label><input id="cCountry" type="text" autocomplete="country-name"></div>
+            <div class="field full"><label for="cNotes" data-en="Notes" data-zh="备注">Notes</label><textarea id="cNotes" rows="3" placeholder="Posts, openings, deadlines…"></textarea></div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="sum" id="sum">
+        <p class="caps"><span data-en="Your specification" data-zh="你的规格">Your specification</span><span data-en="live" data-zh="实时">live</span></p>
+        <div class="sum-row"><span data-en="Space" data-zh="位置">Space</span><b id="sSpace">Patio &amp; deck</b></div>
+        <div class="sum-row"><span data-en="Opening" data-zh="开口">Opening</span><b id="sOpening">4.40 × 2.60 m</b></div>
+        <div class="sum-row"><span data-en="Panel width" data-zh="单片宽度">Panel width</span><b id="sPanelW">1.10 m</b></div>
+        <div class="sum-row"><span data-en="Zip joiners" data-zh="拉链连接件">Zip joiners</span><b id="sJoiners">3 × 10 × 210 cm</b></div>
+        <div class="sum-row"><span data-en="Film" data-zh="膜材">Film</span><b id="sFilm">0.7 mm clear PVC</b></div>
+        <div class="sum-row"><span data-en="Finish" data-zh="颜色">Finish</span><b id="sColour">Anthracite</b></div>
+        <div class="sum-row"><span data-en="Fixing" data-zh="固定方式">Fixing</span><b id="sMount">Ceiling recess</b></div>
+
+        <div class="sum-big"><b id="sPanels">4</b><span data-en="panels in the set" data-zh="片，为一套">panels in the set</span></div>
+
+        <button class="btn" id="btnSend" data-en="Send this specification" data-zh="发送这份规格">Send this specification</button>
+        <button class="sum-alt" id="btnCopy" data-en="Copy spec to clipboard" data-zh="复制规格到剪贴板">Copy spec to clipboard</button>
+        <p class="sum-note" data-en="No price is shown because none is fixed yet: panel count, joiner count and freight decide it. Send the spec and the factory replies with a costed split — usually the same working day." data-zh="这里不显示价格，因为价格还没确定：片数、连接件数量和运费共同决定。发送规格后，工厂会回复带报价的分片方案——通常当天回复。">No price is shown because none is fixed yet: panel count, joiner count and freight decide it. Send the spec and the factory replies with a costed split — usually the same working day.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec-sm">
+  <div class="container">
+    <div class="sec-head reveal" style="margin-bottom:26px">
+      <p class="caps" data-en="How it is calculated" data-zh="计算方式">How it is calculated</p>
+      <h2 class="h2" data-en="One rule, applied honestly." data-zh="一条规则，如实执行。">One rule, applied honestly.</h2>
+    </div>
+    <div class="steps steps-3">
+      <div class="step reveal"><div class="n">01</div><h4 data-en="Panels to 1.20 m" data-zh="单片不超过 1.20 米">Panels to 1.20 m</h4><p data-en="A wider panel stops being something one person can handle, roll and replace. So the opening is divided until every bay is 1.20 m or less." data-zh="再宽就不是一个人能收起、更换的尺寸了。所以开口会被分割到每个开间不超过 1.20 米。">A wider panel stops being something one person can handle, roll and replace. So the opening is divided until every bay is 1.20 m or less.</p></div>
+      <div class="step reveal"><div class="n">02</div><h4 data-en="One joiner per seam" data-zh="每道缝一条连接件">One joiner per seam</h4><p data-en="Four panels make three seams, so three 10 × 210 cm joiners ship with the set. No adaptors, no extra parts, nothing to guess at site." data-zh="四片帘有三道缝，所以随套发三条 10×210 厘米连接件。不需要转接件，现场不用猜。">Four panels make three seams, so three 10 × 210 cm joiners ship with the set. No adaptors, no extra parts, nothing to guess at site.</p></div>
+      <div class="step reveal"><div class="n">03</div><h4 data-en="Checked before cutting" data-zh="裁剪前人工核对">Checked before cutting</h4><p data-en="Your spec lands with the people who cut the film. If a post falls in an awkward place, we come back with a better split before anything is welded." data-zh="你的规格直接交给裁膜的人。如果立柱位置不合适，我们会在焊接前给出更好的分片方案。">Your spec lands with the people who cut the film. If a post falls in an awkward place, we come back with a better split before anything is welded.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec paper">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="caps" data-en="Questions" data-zh="常见问题">Questions</p>
+        <h2 class="h2" data-en="Before you send." data-zh="发送之前。">Before you send.</h2>
+        <p class="rte" style="margin-top:18px;max-width:26em" data-en="Anything the configurator cannot know — a sloping ceiling, a corner return, a heritage frame — is worth a line in the notes." data-zh="配置器无法知道的情况——斜顶、转角、老建筑边框——写在备注里最有用。">Anything the configurator cannot know — a sloping ceiling, a corner return, a heritage frame — is worth a line in the notes.</p>
+      </div>
+      <div class="split-right reveal">
+        <div class="faq">
+          <details open><summary data-en="What is the widest single panel?" data-zh="单片最宽能做多少？">What is the widest single panel?</summary><div class="a" data-en="1.20 m. Wider bays are split, which is why a 4.40 m opening becomes four panels and three joiners rather than one long sheet." data-zh="1.20 米。更宽的开间会被分开，所以 4.40 米的开口是四片帘、三条连接件，而不是一整张长膜。">1.20 m. Wider bays are split, which is why a 4.40 m opening becomes four panels and three joiners rather than one long sheet.</div></details>
+          <details><summary data-en="Can I order a single spare panel?" data-zh="可以只订一片备用的吗？">Can I order a single spare panel?</summary><div class="a" data-en="Yes. The zip edge is identical across the range, so one panel plus one joiner repairs a bay without reordering the whole set." data-zh="可以。全系列共用同一种拉链边，一片帘加一条连接件就能修复一个开间，不必整套重订。">Yes. The zip edge is identical across the range, so one panel plus one joiner repairs a bay without reordering the whole set.</div></details>
+          <details><summary data-en="Do you supply trade and projects?" data-zh="接受贸易商与工程项目吗？">Do you supply trade and projects?</summary><div class="a" data-en="We do. OEM labels, your cartons and mixed containers are all normal for us — send the specification and note that you are trade." data-zh="接受。OEM 标签、自有纸箱、混装柜对我们都是常规操作——发送规格时注明你是贸易商即可。">We do. OEM labels, your cartons and mixed containers are all normal for us — send the specification and note that you are trade.</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="container cta-in">
+    <h2 class="h2 reveal" data-en="Prefer to talk it through?" data-zh="更想直接沟通？">Prefer to talk it through?</h2>
+    <div class="cta-btns reveal">
+      <a class="btn" href="contact.html#inquiry" data-en="Contact the factory" data-zh="联系工厂">Contact the factory <span class="arw">→</span></a>
+      <a class="btn btn-outline" href="system.html" data-en="How the zip works" data-zh="了解拉链结构">How the zip works</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <div class="container">
+    <div class="ft-top">
+      <div>
+        <a class="brand" href="index.html">AILISI<span class="dot">.</span></a>
+        <p class="ft-about" data-en="Jinhua Ailisi Window Blind Co., Ltd. — clear PVC patio blinds and modular zip components, made in Jinhua, Zhejiang, China since 2003." data-zh="金华爱丽丝窗帘有限公司——透明 PVC 户外帘与模块化拉链组件，2003 年起在浙江金华生产。">Jinhua Ailisi Window Blind Co., Ltd. — clear PVC patio blinds and modular zip components, made in Jinhua, Zhejiang, China since 2003.</p>
+      </div>
+      <div class="ft-col">
+        <h5 data-en="Site" data-zh="网站">Site</h5>
+        <a href="products.html" data-en="Blinds" data-zh="透明帘">Blinds</a>
+        <a href="system.html" data-en="The system" data-zh="拼接系统">The system</a>
+        <a href="applications.html" data-en="Applications" data-zh="应用场景">Applications</a>
+        <a href="custom.html" data-en="Custom" data-zh="定制">Custom</a>
+        <a href="factory.html" data-en="Factory" data-zh="工厂">Factory</a>
+      </div>
+      <div class="ft-col">
+        <h5 data-en="Products" data-zh="产品">Products</h5>
+        <a href="products.html#patio-blind" data-en="Patio blind" data-zh="户外帘">Patio blind</a>
+        <a href="products.html#zip-joiner" data-en="Zip joiner" data-zh="拉链连接件">Zip joiner</a>
+        <a href="products.html#extender" data-en="Extender" data-zh="加宽件">Extender</a>
+        <a href="products.html#mesh-curtain" data-en="Mesh curtain" data-zh="防蚊网帘">Mesh curtain</a>
+      </div>
+      <div class="ft-col">
+        <h5 data-en="Contact" data-zh="联系">Contact</h5>
+        <a href="mailto:ailisi-2007@163.com">ailisi-2007@163.com</a>
+        <span>+86 138 6791 1585</span>
+        <span data-en="Jinhua, Zhejiang, China" data-zh="中国浙江金华">Jinhua, Zhejiang, China</span>
+        <a href="contact.html#inquiry" data-en="Get a quote" data-zh="获取报价">Get a quote</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 Jinhua Ailisi Window Blind Co., Ltd.</span>
+      <span data-en="English / 中文 · For Australia &amp; New Zealand" data-zh="English / 中文 · 面向澳大利亚与新西兰">English / 中文 · For Australia &amp; New Zealand</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+<script>
+(function(){
+  var state = { space:'patio', spaceName:'Patio & deck', spaceNameZh:'露台与平台', w:4.40, h:2.60,
+                film:'clear', colour:'anthracite', mount:'ceiling', qty:1 };
+
+  /* deep link from the 3D configurator: custom.html?w=5.20&h=2.80&c=black */
+  (function(){
+    var qs = new URLSearchParams(location.search);
+    var w = parseFloat(qs.get('w')), h = parseFloat(qs.get('h'));
+    if (!isNaN(w)) state.w = Math.min(9, Math.max(0.9, Math.round(w * 100) / 100));
+    if (!isNaN(h)) state.h = Math.min(3.2, Math.max(1, Math.round(h * 100) / 100));
+    var c = qs.get('c');
+    if (c === 'anthracite' || c === 'black' || c === 'white') state.colour = c;
+  })();
+
+  var NAMES = {
+    space: { patio:['Patio & deck','露台与平台'], balcony:['Balcony','阳台'], cafe:['Café frontage','咖啡馆外摆'],
+             door:['Doorway','门洞'], window:['Window bank','整排窗户'] },
+    film:  { clear:['0.7 mm clear PVC','0.7 毫米透明 PVC'], mesh:['Clear panel + insect mesh','透明帘 + 防蚊网'] },
+    colour:{ anthracite:['Anthracite','深灰'], black:['Black','黑色'], white:['White','白色'] },
+    mount: { ceiling:['Ceiling recess','吸顶安装'], face:['Face fix','表面固定'] }
+  };
+  var COLOUR_HEX = { anthracite:'#3a3f45', black:'#1b1b1b', white:'#f1efe8' };
+
+  function zh(){ return (window.lang === 'zh'); }
+  function T(a,b){ return zh() ? b : a; }
+  function panels(){ return Math.max(1, Math.ceil((state.w - 0.02) / 1.2)); }
+  function joiners(){ return panels() - 1; }
+  function panelW(){ return state.w / panels(); }
+  function m2(){ return (state.w * state.h); }
+
+  function drawElev(){
+    var n = panels(), pw = panelW();
+    var availW = 470, availH = 168;
+    var s = Math.min(availW / state.w, availH / state.h);
+    var bw = state.w * s, bh = state.h * s;
+    var left = 84 + (availW - bw) / 2, base = 288, top = base - bh;
+    var col = COLOUR_HEX[state.colour] || '#3a3f45';
+    var g = '';
+
+    g += '<defs><linearGradient id="gp" x1="0" y1="0" x2="1" y2="1">' +
+         '<stop offset="0" stop-color="#AE9A64" stop-opacity=".07"/>' +
+         '<stop offset=".55" stop-color="#AE9A64" stop-opacity=".2"/>' +
+         '<stop offset="1" stop-color="#AE9A64" stop-opacity=".09"/></linearGradient></defs>';
+
+    g += '<line x1="26" y1="' + (base + 5) + '" x2="596" y2="' + (base + 5) + '" stroke="#ded8ca" stroke-width="1"/>';
+
+    for (var i = 0; i < n; i++) {
+      var x = left + i * bw / n;
+      g += '<rect x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + (bw / n).toFixed(1) +
+           '" height="' + bh.toFixed(1) + '" fill="url(#gp)" stroke="#AE9A64" stroke-width=".8"/>';
+      g += '<text x="' + (x + bw / n / 2).toFixed(1) + '" y="' + (base - 9).toFixed(1) +
+           '" text-anchor="middle" font-size="8" font-family="Merriweather Sans, sans-serif" fill="#847448" letter-spacing="1.4">P' + (i + 1) + '</text>';
+    }
+
+    /* posts + joiners */
+    for (var j = 0; j <= n; j++) {
+      var px = left + j * bw / n;
+      var isEnd = (j === 0 || j === n);
+      if (isEnd) {
+        g += '<rect x="' + (px - 3).toFixed(1) + '" y="' + (top - 6).toFixed(1) + '" width="6" height="' + (bh + 6).toFixed(1) + '" fill="' + col + '"/>';
+      } else {
+        g += '<rect x="' + (px - 1.6).toFixed(1) + '" y="' + (top - 4).toFixed(1) + '" width="3.2" height="' + (bh + 4).toFixed(1) + '" fill="#AE9A64"/>';
+      }
+    }
+
+    g += '<rect x="' + (left - 8).toFixed(1) + '" y="' + (top - 14).toFixed(1) + '" width="' + (bw + 16).toFixed(1) + '" height="7" fill="' + col + '"/>';
+    g += '<rect x="' + (left - 8).toFixed(1) + '" y="' + base.toFixed(1) + '" width="' + (bw + 16).toFixed(1) + '" height="4" fill="' + col + '"/>';
+
+    /* width dimension */
+    var dy = base + 34;
+    g += '<line x1="' + left.toFixed(1) + '" y1="' + dy + '" x2="' + (left + bw).toFixed(1) + '" y2="' + dy + '" stroke="#9a9486" stroke-width=".8"/>';
+    g += '<line x1="' + left.toFixed(1) + '" y1="' + (dy - 4) + '" x2="' + left.toFixed(1) + '" y2="' + (dy + 4) + '" stroke="#9a9486" stroke-width=".8"/>';
+    g += '<line x1="' + (left + bw).toFixed(1) + '" y1="' + (dy - 4) + '" x2="' + (left + bw).toFixed(1) + '" y2="' + (dy + 4) + '" stroke="#9a9486" stroke-width=".8"/>';
+    g += '<text x="' + (left + bw / 2).toFixed(1) + '" y="' + (dy - 7) + '" text-anchor="middle" font-size="9.5" font-family="Merriweather Sans, sans-serif" fill="#5d5d5d" letter-spacing="1.2">' + state.w.toFixed(2) + ' m</text>';
+
+    /* height dimension */
+    var hx = 58, midY = (top + base) / 2;
+    g += '<line x1="' + hx + '" y1="' + top.toFixed(1) + '" x2="' + hx + '" y2="' + base.toFixed(1) + '" stroke="#9a9486" stroke-width=".8"/>';
+    g += '<line x1="' + (hx - 4) + '" y1="' + top.toFixed(1) + '" x2="' + (hx + 4) + '" y2="' + top.toFixed(1) + '" stroke="#9a9486" stroke-width=".8"/>';
+    g += '<line x1="' + (hx - 4) + '" y1="' + base.toFixed(1) + '" x2="' + (hx + 4) + '" y2="' + base.toFixed(1) + '" stroke="#9a9486" stroke-width=".8"/>';
+    g += '<text transform="rotate(-90 ' + (hx - 10) + ' ' + midY.toFixed(1) + ')" x="' + (hx - 10) + '" y="' + midY.toFixed(1) +
+         '" text-anchor="middle" font-size="9.5" font-family="Merriweather Sans, sans-serif" fill="#5d5d5d" letter-spacing="1.2">' + state.h.toFixed(2) + ' m</text>';
+
+    document.getElementById('elev').innerHTML = g;
+    document.getElementById('elevCap').textContent =
+      n + T(' panel' + (n > 1 ? 's' : ''), ' 片帘') + ' · ' + joiners() + T(' joiners', ' 条连接件');
+  }
+
+  function render(){
+    var n = panels();
+    document.getElementById('sSpace').textContent  = zh() ? NAMES.space[state.space][1] : NAMES.space[state.space][0];
+    document.getElementById('sOpening').textContent = state.w.toFixed(2) + ' × ' + state.h.toFixed(2) + ' m';
+    document.getElementById('sPanelW').textContent = panelW().toFixed(2) + ' m';
+    document.getElementById('sJoiners').textContent = joiners() + ' × 10 × 210 cm';
+    document.getElementById('sFilm').textContent   = zh() ? NAMES.film[state.film][1] : NAMES.film[state.film][0];
+    document.getElementById('sColour').textContent = zh() ? NAMES.colour[state.colour][1] : NAMES.colour[state.colour][0];
+    document.getElementById('sMount').textContent  = zh() ? NAMES.mount[state.mount][1] : NAMES.mount[state.mount][0];
+    document.getElementById('sPanels').textContent = n;
+    document.getElementById('oW').textContent = state.w.toFixed(2) + ' m';
+    document.getElementById('oH').textContent = state.h.toFixed(2) + ' m';
+    document.getElementById('rW').value = state.w;
+    document.getElementById('rH').value = state.h;
+    drawElev();
+  }
+
+  document.getElementById('rW').addEventListener('input', function(){ state.w = parseFloat(this.value); render(); });
+  document.getElementById('rH').addEventListener('input', function(){ state.h = parseFloat(this.value); render(); });
+
+  document.querySelectorAll('.chips[data-group]').forEach(function(group){
+    var key = group.getAttribute('data-group');
+    group.querySelectorAll('.chip').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        group.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b === btn); });
+        state[key] = btn.getAttribute('data-val');
+        if (key === 'space'){
+          state.w = parseFloat(btn.getAttribute('data-w')) || state.w;
+          state.h = parseFloat(btn.getAttribute('data-h')) || state.h;
+        }
+        render();
+      });
+    });
+  });
+
+  function specText(){
+    var n = panels();
+    var name = document.getElementById('cName').value.trim();
+    var mail = document.getElementById('cEmail').value.trim();
+    var comp = document.getElementById('cCompany').value.trim();
+    var ctry = document.getElementById('cCountry').value.trim();
+    var note = document.getElementById('cNotes').value.trim();
+    var L = [];
+    L.push('AILISI — custom specification');
+    L.push('Space: ' + NAMES.space[state.space][0]);
+    L.push('Opening: ' + state.w.toFixed(2) + ' m wide × ' + state.h.toFixed(2) + ' m drop (' + m2().toFixed(2) + ' m²)');
+    L.push('Panels: ' + n + ' × ' + panelW().toFixed(2) + ' m');
+    L.push('Zip joiners: ' + joiners() + ' × 10 × 210 cm');
+    L.push('Film: ' + NAMES.film[state.film][0]);
+    L.push('Finish: ' + NAMES.colour[state.colour][0]);
+    L.push('Fixing: ' + NAMES.mount[state.mount][0]);
+    L.push('Quantity: ' + state.qty + ' set(s)');
+    L.push('');
+    L.push('Name: ' + name);
+    L.push('Email: ' + mail);
+    if (comp) L.push('Company: ' + comp);
+    if (ctry) L.push('Country: ' + ctry);
+    if (note) L.push('Notes: ' + note);
+    return L.join('\n');
+  }
+
+  document.getElementById('btnSend').addEventListener('click', function(){
+    var name = document.getElementById('cName').value.trim();
+    var mail = document.getElementById('cEmail').value.trim();
+    if (!name || !mail){
+      toast(T('Please add your name and email', '请填写姓名和邮箱'));
+      (name ? document.getElementById('cEmail') : document.getElementById('cName')).focus();
+      return;
+    }
+    var subject = '[AILISI Custom] ' + state.w.toFixed(2) + ' × ' + state.h.toFixed(2) + ' m — ' + NAMES.space[state.space][0];
+    window.location.href = 'mailto:ailisi-2007@163.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(specText());
+    toast(T('Opening your email client', '正在打开邮件客户端'));
+  });
+
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var txt = specText();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        toast(T('Specification copied', '规格已复制'));
+      }, function(){ toast(T('Copy failed — select the text manually', '复制失败，请手动选择文字')); });
+    } else {
+      toast(T('Copy not supported in this browser', '此浏览器不支持复制'));
+    }
+  });
+
+  window.ailisiAfterLang = render;
+  document.querySelectorAll('.chips[data-group="colour"] .chip').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-val') === state.colour);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

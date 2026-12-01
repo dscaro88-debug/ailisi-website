@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — AILISI Clear PVC Blinds</title>
+<meta name="description" content="Send the opening, the quantity and the port. Get a panel split, a price and a lead time from the factory in Jinhua, China.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <a class="brand" href="index.html">AILISI<span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="products.html" data-en="Blinds" data-zh="透明帘">Blinds</a>
+      <a href="system.html" data-en="The system" data-zh="拼接系统">The system</a>
+      <a href="applications.html" data-en="Applications" data-zh="应用场景">Applications</a>
+      <a href="custom.html" data-en="Custom" data-zh="定制">Custom</a>
+      <a href="factory.html" data-en="Factory" data-zh="工厂">Factory</a>
+      <a href="contact.html" class="on" data-en="Contact" data-zh="联系">Contact</a>
+    </nav>
+    <div class="hd-right">
+      <div class="hd-lang"><button id="btnEn" class="active" onclick="setLang('en')">EN</button><button id="btnZh" onclick="setLang('zh')">中文</button></div>
+      <a class="hd-mail" href="mailto:ailisi-2007@163.com">ailisi-2007@163.com</a>
+      <a class="btn btn-sm" href="#inquiry" data-en="Request a quote" data-zh="申请报价">Request a quote</a>
+      <button class="burger" id="burger" aria-label="Menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <a class="m-link" href="index.html" data-en="Home" data-zh="首页">Home</a>
+  <a class="m-link" href="products.html" data-en="Blinds" data-zh="透明帘">Blinds</a>
+  <a class="m-link" href="system.html" data-en="The system" data-zh="拼接系统">The system</a>
+  <a class="m-link" href="applications.html" data-en="Applications" data-zh="应用场景">Applications</a>
+  <a class="m-link" href="custom.html" data-en="Custom" data-zh="定制">Custom</a>
+  <a class="m-link" href="factory.html" data-en="Factory" data-zh="工厂">Factory</a>
+  <a class="m-link" href="contact.html" data-en="Contact" data-zh="联系">Contact</a>
+  <div class="langrow"><button id="mBtnEn" class="active" onclick="setLang('en')">EN</button><button id="mBtnZh" onclick="setLang('zh')">中文</button></div>
+  <div class="mmenu-foot">ailisi-2007@163.com<br>+86 138 6791 1585<br>Jinhua, Zhejiang, China</div>
+</div>
+
+<main>
+
+<section class="phero">
+  <img class="hero-img" src="assets/media/g12_evening_gazebo.webp" alt="Outdoor terrace in the evening">
+  <div class="hero-shade"></div>
+  <div class="container phero-in">
+    <p class="caps" data-en="Contact" data-zh="联系">Contact</p>
+    <h1 class="xl" data-en="Talk to the factory." data-zh="直接联系工厂。">Talk to the factory.</h1>
+    <p class="subline" data-en="Send the opening, the quantity and the port. You will get a panel split, a price and a lead time — from the people who will make it." data-zh="提供开口尺寸、数量与目的港。你会得到分片方案、价格和交期——来自真正做货的人。">Send the opening, the quantity and the port. You will get a panel split, a price and a lead time — from the people who will make it.</p>
+  </div>
+</section>
+
+<div class="crumb"><div class="container crumb-in">
+  <a href="index.html" data-en="Home" data-zh="首页">Home</a><span class="sep">/</span><span class="here" data-en="Contact" data-zh="联系">Contact</span>
+</div></div>
+
+<!-- QUICK QUOTE -->
+<section class="quick" id="quick">
+  <div class="container quick-in">
+    <div class="reveal">
+      <p class="caps" data-en="Made to measure" data-zh="按尺寸定制">Made to measure</p>
+      <h2 class="h3" data-en="Send your sizes. Get a price." data-zh="给出尺寸，拿到价格。">Send your sizes. Get a price.</h2>
+      <p data-en="Width, drop and quantity are enough to start. We come back with options, pricing and lead time." data-zh="宽度、高度和数量就足够开始。我们会回复方案、价格与交期。">Width, drop and quantity are enough to start. We come back with options, pricing and lead time.</p>
+    </div>
+    <div class="qform reveal">
+      <div class="field">
+        <label for="qW" data-en="Width (m)" data-zh="宽度（米）">Width (m)</label>
+        <input id="qW" type="number" step="0.01" min="0" placeholder="3.20">
+      </div>
+      <div class="field">
+        <label for="qH" data-en="Drop (m)" data-zh="高度（米）">Drop (m)</label>
+        <input id="qH" type="number" step="0.01" min="0" placeholder="2.10">
+      </div>
+      <div class="field">
+        <label for="qQ" data-en="Qty" data-zh="数量">Qty</label>
+        <input id="qQ" type="number" step="1" min="1" placeholder="1">
+      </div>
+      <div class="field">
+        <label for="qP" data-en="Product" data-zh="产品">Product</label>
+        <select id="qP">
+          <option data-en="Patio blind" data-zh="户外帘">Patio blind</option>
+          <option data-en="Zip joiner" data-zh="连接件">Zip joiner</option>
+          <option data-en="Extender" data-zh="加宽件">Extender</option>
+          <option data-en="Mesh curtain" data-zh="防蚊网帘">Mesh curtain</option>
+        </select>
+      </div>
+      <button class="btn" type="button" onclick="fillQuote()"><span data-en="Continue to enquiry" data-zh="继续填写询盘">Continue to enquiry</span><span class="arw">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT DETAILS -->
+<section class="sec-sm">
+  <div class="container">
+    <div class="info-grid reveal">
+      <div class="info">
+        <p class="caps" data-en="Email" data-zh="邮箱">Email</p>
+        <b><a href="mailto:ailisi-2007@163.com">ailisi-2007@163.com</a></b>
+        <span data-en="Read every working day." data-zh="每个工作日查看。">Read every working day.</span>
+      </div>
+      <div class="info">
+        <p class="caps" data-en="Phone" data-zh="电话">Phone</p>
+        <b>+86 138 6791 1585</b>
+        <span data-en="Mr. Gong · Mon–Fri, 09:00–17:00 China time (GMT+8)." data-zh="龚先生 · 周一至周五，中国时间 09:00–17:00（GMT+8）。">Mr. Gong · Mon–Fri, 09:00–17:00 China time (GMT+8).</span>
+      </div>
+      <div class="info">
+        <p class="caps" data-en="Factory" data-zh="工厂">Factory</p>
+        <b data-en="Jinhua Ailisi Window Blind Co., Ltd." data-zh="金华爱丽丝窗帘有限公司">Jinhua Ailisi Window Blind Co., Ltd.</b>
+        <span data-en="Nanwu Road, Xiaoshun Town, Jindong District, Jinhua, Zhejiang, China" data-zh="浙江省金华市金东区孝顺镇南五路">Nanwu Road, Xiaoshun Town, Jindong District, Jinhua, Zhejiang, China</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRY -->
+<section class="sec paper" id="inquiry">
+  <div class="container">
+    <div class="split">
+      <div class="reveal">
+        <p class="caps" data-en="Enquiry" data-zh="询盘">Enquiry</p>
+        <h2 class="h2" data-en="Request a quotation." data-zh="索取报价。">Request a quotation.</h2>
+        <p class="rte" style="margin-top:20px;max-width:26em" data-en="Write in English — the Chinese translation appears as you type, so our team reads it directly. No translation needed on your side." data-zh="用英文填写即可——中文译文会随输入实时出现，我们团队可直接阅读。你无需自行翻译。">Write in English — the Chinese translation appears as you type, so our team reads it directly. No translation needed on your side.</p>
+        <div class="note" style="margin-top:24px">
+          <span data-en="Your message goes to " data-zh="你的留言会发送到 ">Your message goes to </span><b>ailisi-2007@163.com</b><span data-en=" with the English original and the Chinese translation together." data-zh="，英文原文与中文译文会一并附上。"> with the English original and the Chinese translation together.</span>
+        </div>
+        <ul class="mini-list" style="margin-top:24px">
+          <li data-en="Sizes: opening width and drop." data-zh="尺寸：开口宽度与高度。">Sizes: opening width and drop.</li>
+          <li data-en="Posts or fixing points, if a wide span." data-zh="宽跨度时，请说明立柱或固定点。">Posts or fixing points, if a wide span.</li>
+          <li data-en="Quantity, destination port and target date." data-zh="数量、目的港与目标交期。">Quantity, destination port and target date.</li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <form class="form" onsubmit="return submitInquiry(event)">
+          <div class="form-head">
+            <span class="caps" data-en="Enquiry form" data-zh="询盘表">Enquiry form</span>
+            <small data-en="* required" data-zh="* 必填">* required</small>
+          </div>
+          <div class="f-grid">
+            <div class="field">
+              <label for="fName" data-en="Your name *" data-zh="姓名 *">Your name <em>*</em></label>
+              <input id="fName" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="fCompany" data-en="Company" data-zh="公司">Company</label>
+              <input id="fCompany" type="text" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="fEmail" data-en="Email *" data-zh="邮箱 *">Email <em>*</em></label>
+              <input id="fEmail" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="fCountry" data-en="Country" data-zh="国家">Country</label>
+              <select id="fCountry">
+                <option data-en="Australia" data-zh="澳大利亚">Australia</option>
+                <option data-en="New Zealand" data-zh="新西兰">New Zealand</option>
+                <option data-en="Other" data-zh="其他">Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fMsg" data-en="Your message (English) *" data-zh="留言（英文）*">Your message (English) <em>*</em></label>
+              <textarea id="fMsg" required oninput="queueTranslate()" placeholder="e.g. 4.8 m wide x 2.1 m drop, 6 sets, shipped to Melbourne."></textarea>
+            </div>
+            <div class="full">
+              <div class="transbox">
+                <span class="caps" data-en="Chinese translation (auto)" data-zh="中文译文（自动）">Chinese translation (auto)</span>
+                <span id="transText" data-en="Start typing in English above — the Chinese translation appears here." data-zh="在上方用英文输入——这里会同步显示中文译文。">Start typing in English above — the Chinese translation appears here.</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn" type="submit"><span data-en="Send enquiry" data-zh="发送询盘">Send enquiry</span><span class="arw">→</span></button>
+          <p class="form-note" data-en="We only use your details to answer this enquiry. Sending opens your email client with the message ready to go." data-zh="你的信息仅用于回复本次询盘。点击发送会打开你的邮件客户端，内容已准备好。">We only use your details to answer this enquiry. Sending opens your email client with the message ready to go.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AFTER YOU SEND -->
+<section class="sec">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="caps" data-en="After you send" data-zh="发送之后">After you send</p>
+      <h2 class="h2" data-en="What happens next." data-zh="接下来会发生什么。">What happens next.</h2>
+      <div class="rte"><p data-en="No auto-reply loop. A person reads the enquiry, checks the sizes against how panels are split, and writes back." data-zh="没有自动回复循环。由真人阅读询盘，按分片逻辑核对尺寸，然后回复。">No auto-reply loop. A person reads the enquiry, checks the sizes against how panels are split, and writes back.</p></div>
+    </div>
+    <div class="steps steps-3">
+      <div class="step reveal"><div class="n">01</div><h4 data-en="We read it" data-zh="我们阅读">We read it</h4><p data-en="Sizes, quantity and destination are checked against the panel and joiner list." data-zh="尺寸、数量与目的地会对照帘片和连接件清单核对。">Sizes, quantity and destination are checked against the panel and joiner list.</p></div>
+      <div class="step reveal"><div class="n">02</div><h4 data-en="You get a split" data-zh="你收到分片方案">You get a split</h4><p data-en="How many panels, how many joiners, what the openings look like — plus price and lead time." data-zh="用几片帘、几条连接件、开口如何分布——外加价格与交期。">How many panels, how many joiners, what the openings look like — plus price and lead time.</p></div>
+      <div class="step reveal"><div class="n">03</div><h4 data-en="Sample, then order" data-zh="先样品，后下单">Sample, then order</h4><p data-en="Check the film and the zip in your hands before the production run." data-zh="量产前，先亲手确认膜材与拉链。">Check the film and the zip in your hands before the production run.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="container" style="padding-bottom:40px">
+  <div class="next-prev">
+    <a href="factory.html">← <span data-en="Back to factory" data-zh="返回工厂">Back to factory</span></a>
+    <a href="products.html"><span data-en="See the range" data-zh="查看产品">See the range</span> →</a>
+  </div>
+</div>
+
+</main>
+
+<footer class="ft">
+  <div class="container">
+    <div class="ft-top">
+      <div>
+        <a class="brand" href="index.html">AILISI<span class="dot">.</span></a>
+        <p class="ft-about" data-en="Jinhua Ailisi Window Blind Co., Ltd. — clear PVC patio blinds and modular zip components, made in Jinhua, Zhejiang, China since 2003." data-zh="金华爱丽丝窗帘有限公司——透明 PVC 户外帘与模块化拉链组件，2003 年起在浙江金华生产。">Jinhua Ailisi Window Blind Co., Ltd. — clear PVC patio blinds and modular zip components, made in Jinhua, Zhejiang, China since 2003.</p>
+      </div>
+      <div class="ft-col">
+        <h5 data-en="Site" data-zh="网站">Site</h5>
+        <a href="products.html" data-en="Blinds" data-zh="透明帘">Blinds</a>
+        <a href="system.html" data-en="The system" data-zh="拼接系统">The system</a>
+        <a href="applications.html" data-en="Applications" data-zh="应用场景">Applications</a>
+        <a href="custom.html" data-en="Custom" data-zh="定制">Custom</a>
+        <a href="factory.html" data-en="Factory" data-zh="工厂">Factory</a>
+      </div>
+      <div class="ft-col">
+        <h5 data-en="Products" data-zh="产品">Products</h5>
+        <a href="products.html#patio-blind" data-en="Patio blind" data-zh="户外帘">Patio blind</a>
+        <a href="products.html#zip-joiner" data-en="Zip joiner" data-zh="拉链连接件">Zip joiner</a>
+        <a href="products.html#extender" data-en="Extender" data-zh="加宽件">Extender</a>
+        <a href="products.html#mesh-curtain" data-en="Mesh curtain" data-zh="防蚊网帘">Mesh curtain</a>
+      </div>
+      <div class="ft-col">
+        <h5 data-en="Contact" data-zh="联系">Contact</h5>
+        <a href="mailto:ailisi-2007@163.com">ailisi-2007@163.com</a>
+        <span>+86 138 6791 1585</span>
+        <span data-en="Jinhua, Zhejiang, China" data-zh="中国浙江金华">Jinhua, Zhejiang, China</span>
+        <a href="#inquiry" data-en="Get a quote" data-zh="获取报价">Get a quote</a>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 Jinhua Ailisi Window Blind Co., Ltd.</span>
+      <span data-en="English / 中文 · For Australia &amp; New Zealand" data-zh="English / 中文 · 面向澳大利亚与新西兰">English / 中文 · For Australia &amp; New Zealand</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
