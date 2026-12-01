@@ -92,9 +92,10 @@ function fillQuote(){
   if (target) target.scrollIntoView({ behavior:'smooth' });
 }
 
-/* ---------- enquiry submit (mailto, English + Chinese) ---------- */
-function submitInquiry(e){
+/* ---------- enquiry submit (backend -> fallback mailto) ---------- */
+async function submitInquiry(e){
   if (e) e.preventDefault();
+  var btn = e && e.target ? e.target.querySelector('button[type=submit]') : null;
   var n  = (document.getElementById('fName')  || {}).value || '';
   var em = (document.getElementById('fEmail') || {}).value || '';
   var m  = (document.getElementById('fMsg')   || {}).value || '';
@@ -103,15 +104,34 @@ function submitInquiry(e){
     toast(lang === 'zh' ? '请填写必填项' : 'Please complete the required fields');
     return false;
   }
-  var body = 'Name: ' + n +
-    '\nEmail: ' + em +
-    '\nCompany: ' + ((document.getElementById('fCompany') || {}).value || '') +
-    '\nCountry: ' + ((document.getElementById('fCountry') || {}).value || '') +
+  var co = ((document.getElementById('fCompany') || {}).value || '').trim();
+  var ct = ((document.getElementById('fCountry') || {}).value || '').trim();
+  var mailBody = 'Name: ' + n + '\nEmail: ' + em + '\nCompany: ' + co + '\nCountry: ' + ct +
     '\n\n--- English original ---\n' + m +
     '\n\n--- Chinese translation (auto) ---\n' + (currentZh || '(not available)');
-  window.location.href = 'mailto:ailisi-2007@163.com?subject=' +
-    encodeURIComponent('[AILISI Enquiry] ' + n) + '&body=' + encodeURIComponent(body);
-  toast(lang === 'zh' ? '正在打开邮件客户端' : 'Opening your email client');
+
+  if (btn) { btn.disabled = true; btn.style.opacity = '.65'; }
+  try {
+    var r = await fetch('/api/enquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name:n, email:em, company:co, country:ct, message:m, zh:currentZh || '' })
+    });
+    var j = await r.json();
+    if (!r.ok || !j.ok) throw new Error(j.msg || 'submit_failed');
+    // 成功：显示确认区，清空表单
+    toast(lang === 'zh' ? '询盘已发送，我们会在一个工作日内回复' : 'Enquiry sent — we will reply within one working day');
+    var form = e && e.target; if (form && form.reset) form.reset();
+    currentZh = ''; if (typeof setLang === 'function') setLang(lang);
+    var ok = document.getElementById('enquiryOk'); if (ok) ok.hidden = false;
+  } catch (err) {
+    // 后端不可用：兜底 mailto，保证询盘不丢
+    toast(lang === 'zh' ? '正在打开邮件客户端作为备用方式' : 'Opening your email client as fallback');
+    window.location.href = 'mailto:ailisi-2007@163.com?subject=' +
+      encodeURIComponent('[AILISI Enquiry] ' + n) + '&body=' + encodeURIComponent(mailBody);
+  } finally {
+    if (btn) { btn.disabled = false; btn.style.opacity = ''; }
+  }
   return false;
 }
 

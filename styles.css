@@ -790,3 +790,9 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .vstage:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(128% 108% at 50% 44%,rgba(4,10,18,0) 52%,rgba(4,10,18,.42) 100%),
              linear-gradient(180deg,rgba(4,10,18,.26) 0%,rgba(4,10,18,0) 16%,rgba(4,10,18,0) 78%,rgba(4,10,18,.3) 100%)}
+
+/* enquiry success notice */
+.enquiry-ok{margin-top:18px;padding:20px 24px;background:#eef5f0;border-left:4px solid #2e6b52;display:flex;flex-direction:column;gap:6px}
+.enquiry-ok[hidden]{display:none}
+.enquiry-ok b{font-size:16px;color:#173a2a}
+.enquiry-ok span{font-size:13px;color:#5d5d5d;line-height:1.6}
