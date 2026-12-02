@@ -58,11 +58,13 @@ module.exports = async function handler(req, res) {
       ${row('姓名', name)}${row('邮箱', email)}${row('公司', company || '-')}
       ${row('国家', country || '-')}${row('时间', ts)}${row('IP', ip)}
     </table>
-    <h3 style="margin:20px 0 8px;color:#173a2a">英文原文</h3>
-    <div style="padding:14px;border:1px solid #e3ded2;background:#fff;white-space:pre-wrap">${esc(message)}</div>
-    <h3 style="margin:20px 0 8px;color:#173a2a">中文译文（自动）</h3>
-    <div style="padding:14px;border:1px solid #e3ded2;background:#fff;white-space:pre-wrap">${esc(zh || '（无）')}</div>
-    <p style="margin:18px 0 0;color:#6b6a63;font-size:12px">请直接回复客户邮箱；如需中文回复，参考上方译文。</p>
+    <h3 style="margin:22px 0 8px;color:#173a2a;font-size:17px">客户留言 · 中文</h3>
+    <div style="padding:16px;border:1px solid #c9d6cd;background:#f4f9f5;white-space:pre-wrap;font-size:15px;line-height:1.75">${esc(zh || '（自动翻译暂不可用，请看下方的英文原文）')}</div>
+    <details style="margin-top:16px">
+      <summary style="cursor:pointer;color:#6b6a63;font-size:13px">查看英文原文（给翻译/回复用）</summary>
+      <div style="padding:14px;border:1px solid #e3ded2;background:#fff;white-space:pre-wrap;margin-top:8px;font-size:13px">${esc(message)}</div>
+    </details>
+    <p style="margin:18px 0 0;color:#6b6a63;font-size:12px">请直接回复客户邮箱。中文译文由系统自动生成，仅供快速阅读，准确含义以英文原文为准。</p>
   </div>`;
 
   const clientHtml = `
