@@ -796,3 +796,9 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .enquiry-ok[hidden]{display:none}
 .enquiry-ok b{font-size:16px;color:#173a2a}
 .enquiry-ok span{font-size:13px;color:#5d5d5d;line-height:1.6}
+
+/* stock / made-to-order tags on film cards */
+.stock-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.12em;padding:4px 9px;margin-bottom:10px;background:#eef5f0;color:#2e6b52;border:1px solid #bcd4c3}
+.stock-tag.custom{background:#fffaf0;color:#8a6a20;border-color:#e3d3a8}
+.card.made-to-order{opacity:.95}
+.card.made-to-order img{filter:saturate(.85)}
