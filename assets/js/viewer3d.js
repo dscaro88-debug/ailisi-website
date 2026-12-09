@@ -92,21 +92,24 @@ function init() {
       img: 'assets/media/g01_pergola_cafe.webp', iw: 1600, ih: 1067,
       quad: { x0: 0.266, y0: 0.313, x1: 0.820, y1: 0.792 },
       focus: { x: 0.543, y: 0.548 }, zoom: 1.14, drop: 2.40,
-      key: 0xffd9ae, keyI: 4.0, hemiI: 0.50, rimI: 0.55, exp: 1.02
+      key: 0xffd9ae, keyI: 4.0, hemiI: 0.50, rimI: 0.55, exp: 1.02,
+      hideFrame: true
     },
     garden: {
       en: 'Garden gazebo', zh: '花园凉亭',
       img: 'assets/media/g04_gazebo_warm.webp', iw: 1600, ih: 1067,
       quad: { x0: 0.237, y0: 0.300, x1: 0.786, y1: 0.868 },
       focus: { x: 0.512, y: 0.590 }, zoom: 1.10, drop: 2.35,
-      key: 0xffcf9a, keyI: 3.2, hemiI: 0.40, rimI: 0.45, exp: 0.98
+      key: 0xffcf9a, keyI: 3.2, hemiI: 0.40, rimI: 0.45, exp: 0.98,
+      hideFrame: true
     },
     evening: {
       en: 'Evening', zh: '夜间外摆',
       img: 'assets/media/g12_evening_gazebo.webp', iw: 1600, ih: 1068,
       quad: { x0: 0.190, y0: 0.293, x1: 0.684, y1: 0.784 },
       focus: { x: 0.437, y: 0.560 }, zoom: 1.12, drop: 2.30,
-      key: 0xffb877, keyI: 2.6, hemiI: 0.28, rimI: 0.40, exp: 0.95
+      key: 0xffb877, keyI: 2.6, hemiI: 0.28, rimI: 0.40, exp: 0.95,
+      hideFrame: true
     }
   };
 
@@ -360,25 +363,31 @@ function init() {
       acc += pw + (split.joiners[i] || 0);
     });
 
-    /* top beam + bottom rail */
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.14, 0.075, 0.13), matFrame);
-    beam.position.set(0, drop + 0.055, 0.07);
-    root.add(beam);
+    /* top beam + bottom rail — hide the frame where the photo already has a
+       real pergola/posts, so we don't draw a flat line over the real roof */
+    const hideFrame = !!(SCENES[state.scene] || {}).hideFrame;
+    if (!hideFrame) {
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.14, 0.075, 0.13), matFrame);
+      beam.position.set(0, drop + 0.055, 0.07);
+      root.add(beam);
+    }
 
     const rail = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.14, 0.04, 0.11), matFrame);
     rail.position.set(0, 0.03, 0.07);
     root.add(rail);
 
     /* posts at each panel boundary (real widths, not even split) */
-    panelX.forEach(([cx0, w0]) => {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.038, drop + 0.11, 0.09), matFrame);
-      post.position.set(cx0 - w0 / 2, (drop + 0.11) / 2, 0.07);
-      root.add(post);
-    });
-    const endPost = new THREE.Mesh(new THREE.BoxGeometry(0.038, drop + 0.11, 0.09), matFrame);
-    const lastX = panelX[n - 1][0] + panelX[n - 1][1] / 2;
-    endPost.position.set(lastX, (drop + 0.11) / 2, 0.07);
-    root.add(endPost);
+    if (!hideFrame) {
+      panelX.forEach(([cx0, w0]) => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.038, drop + 0.11, 0.09), matFrame);
+        post.position.set(cx0 - w0 / 2, (drop + 0.11) / 2, 0.07);
+        root.add(post);
+      });
+      const endPost = new THREE.Mesh(new THREE.BoxGeometry(0.038, drop + 0.11, 0.09), matFrame);
+      const lastX = panelX[n - 1][0] + panelX[n - 1][1] / 2;
+      endPost.position.set(lastX, (drop + 0.11) / 2, 0.07);
+      root.add(endPost);
+    }
 
     /* panels: a film group that rolls up into a top roller + the roller itself */
     const matRoll = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.55 });
@@ -683,7 +692,10 @@ function init() {
 
     root.visible = !sc.photoOnly;   // real photo scene: no superimposed 3D film
     const stageEl = document.getElementById('vstage');
-    if (stageEl) stageEl.classList.toggle('photo-mode', !!sc.photoOnly);
+    if (stageEl) {
+      stageEl.classList.toggle('photo-mode', !!sc.photoOnly);
+      stageEl.classList.toggle('no-frame', !!sc.hideFrame);
+    }
     const pn = document.getElementById('photoNotes');
     if (pn) pn.hidden = !sc.photoOnly;
     const vbar = document.getElementById('vbar');

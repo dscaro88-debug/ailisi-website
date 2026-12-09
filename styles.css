@@ -876,3 +876,6 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .vstage.photo-mode #vbay,
 .vstage.photo-mode #vhint,
 .vstage.photo-mode canvas{display:none !important}
+
+/* scenes with a real pergola: hide the 3D frame hotspot (3rd, powder-coated frame) */
+.vstage.no-frame .hot-frame{display:none !important}
