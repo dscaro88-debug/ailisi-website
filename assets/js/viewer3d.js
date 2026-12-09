@@ -80,10 +80,10 @@ function init() {
      the photo's own bay instead of floating in front of it. */
   const SCENES = {
     terrace: {
-      en: 'Terrace', zh: '露台',
-      img: 'assets/media/g02_terrace_shade.webp', iw: 1600, ih: 1067,
-      quad: { x0: 0.359, y0: 0.252, x1: 0.926, y1: 0.695 },
-      focus: { x: 0.620, y: 0.490 }, zoom: 1.02, drop: 2.40,
+      en: 'Poolside enclosure', zh: '泳池实景',
+      img: 'assets/media/scene-pool-real.webp', iw: 1722, ih: 762,
+      quad: { x0: 0.168, y0: 0.197, x1: 0.819, y1: 0.564 },
+      focus: { x: 0.494, y: 0.380 }, zoom: 1.05, drop: 2.40,
       key: 0xfff2dc, keyI: 3.6, hemiI: 0.55, rimI: 0.50, exp: 1.00
     },
     cafe: {
@@ -244,28 +244,28 @@ function init() {
 
   /* clear PVC: physically transmissive, so the photo behind is refracted */
   const matGlass = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
+    color: 0xf7fcff,
     metalness: 0,
-    roughness: 0.035,
+    roughness: 0.012,
     transmission: 1,
-    thickness: 0.02,
-    ior: 1.45,
-    clearcoat: 0.25,
-    clearcoatRoughness: 0.08,
-    envMapIntensity: 0.15,
+    thickness: 0.006,
+    ior: 1.47,
+    clearcoat: 0.08,
+    clearcoatRoughness: 0.02,
+    envMapIntensity: 0.05,
     toneMapped: false,
     side: THREE.DoubleSide
   });
   if (W() < 640) {
     matGlass.transmission = 0;
     matGlass.transparent = true;
-    matGlass.opacity = 0.16;
-    matGlass.roughness = 0.08;
+    matGlass.opacity = 0.10;
+    matGlass.roughness = 0.03;
     matGlass.envMapIntensity = 0.9;
   }
 
   const matSheen = new THREE.MeshBasicMaterial({
-    map: sheenTexture(), transparent: true, opacity: 0.9,
+    map: sheenTexture(), transparent: true, opacity: 0.35,
     depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
   });
 
@@ -341,21 +341,21 @@ function init() {
     });
 
     /* top beam + bottom rail */
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.28, 0.11, 0.2), matFrame);
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.14, 0.075, 0.13), matFrame);
     beam.position.set(0, drop + 0.055, 0.07);
     root.add(beam);
 
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.28, 0.06, 0.16), matFrame);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.14, 0.04, 0.11), matFrame);
     rail.position.set(0, 0.03, 0.07);
     root.add(rail);
 
     /* posts at each panel boundary (real widths, not even split) */
     panelX.forEach(([cx0, w0]) => {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.075, drop + 0.11, 0.15), matFrame);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.038, drop + 0.11, 0.09), matFrame);
       post.position.set(cx0 - w0 / 2, (drop + 0.11) / 2, 0.07);
       root.add(post);
     });
-    const endPost = new THREE.Mesh(new THREE.BoxGeometry(0.075, drop + 0.11, 0.15), matFrame);
+    const endPost = new THREE.Mesh(new THREE.BoxGeometry(0.038, drop + 0.11, 0.09), matFrame);
     const lastX = panelX[n - 1][0] + panelX[n - 1][1] / 2;
     endPost.position.set(lastX, (drop + 0.11) / 2, 0.07);
     root.add(endPost);
@@ -652,7 +652,7 @@ function init() {
     hemi.intensity = sc.hemiI;
     rim.intensity = sc.rimI;
     renderer.toneMappingExposure = sc.exp;
-    matSheen.opacity = sc.keyI < 3 ? 0.55 : 0.4;
+    matSheen.opacity = sc.keyI < 3 ? 0.25 : 0.16;
 
     sec.querySelectorAll('.vs').forEach((b) => b.classList.toggle('on', b.dataset.scene === state.scene));
     build();
