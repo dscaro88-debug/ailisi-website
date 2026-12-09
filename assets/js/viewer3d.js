@@ -80,10 +80,10 @@ function init() {
      the photo's own bay instead of floating in front of it. */
   const SCENES = {
     terrace: {
-      en: 'Poolside enclosure', zh: '泳池实景',
-      img: 'assets/media/scene-pool-real.webp', iw: 1722, ih: 762,
-      quad: { x0: 0.168, y0: 0.197, x1: 0.819, y1: 0.564 },
-      focus: { x: 0.494, y: 0.380 }, zoom: 1.05, drop: 2.40,
+      en: 'Terrace', zh: '露台',
+      img: 'assets/media/g02_terrace_shade.webp', iw: 1600, ih: 1067,
+      quad: { x0: 0.359, y0: 0.252, x1: 0.926, y1: 0.695 },
+      focus: { x: 0.620, y: 0.490 }, zoom: 1.02, drop: 2.40,
       key: 0xfff2dc, keyI: 3.6, hemiI: 0.55, rimI: 0.50, exp: 1.00
     },
     cafe: {
