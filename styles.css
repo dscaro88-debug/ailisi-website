@@ -881,3 +881,20 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .vstage.no-frame .hot-frame{display:none !important}
 
 
+
+/* photo-only: hide 3D controls & live take-off data, show a real-install note */
+.vlayout.photo-mode .vui,
+.vlayout.photo-mode .vbar,
+.vlayout.photo-mode .vbom > .caps,
+.vlayout.photo-mode .vbom > .vbom-size,
+.vlayout.photo-mode .vbom > .vbom-row,
+.vlayout.photo-mode .vbom > .vbom-fit,
+.vlayout.photo-mode .vbom > .vbom-note,
+.vlayout.photo-mode .vbom > .vbom-acts,
+.vlayout.photo-mode .vbom > .vbom-saved{display:none !important}
+.vbom-photo{display:none}
+.vlayout.photo-mode .vbom-photo{display:block}
+.vbom-photo .vbom-note{margin-top:16px}
+
+/* photo-only: keep the real photo at a comfortable height */
+.vlayout.photo-mode .vstage{min-height:clamp(300px,42vw,520px)}
