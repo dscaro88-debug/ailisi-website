@@ -868,3 +868,11 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .photo-notes .pn.up{left:30%;top:52%}
 .photo-notes .pn.down{right:8%;top:70%}
 @media(max-width:700px){.photo-notes .pn.up{left:16%;top:46%}.photo-notes .pn.down{right:4%;top:66%}.photo-notes .pn b{font-size:10px}.photo-notes .pn small{font-size:9px}}
+
+/* photo-only scene: hide all 3D overlays with high specificity */
+.vstage.photo-mode .hot,
+.vstage.photo-mode .vdim,
+.vstage.photo-mode .vshadow,
+.vstage.photo-mode #vbay,
+.vstage.photo-mode #vhint,
+.vstage.photo-mode canvas{display:none !important}

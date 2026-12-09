@@ -431,7 +431,7 @@ function init() {
       anchors[1].set(n > 1 ? panelX[1][0] - panelX[1][1] / 2 : x0 + panelX[0][1], drop * 0.42, 0.14);
       anchors[2].set(x0, drop * 0.9, 0.16);
       anchors[3].set(panelX[Math.min(1, n - 1)][0], 0.1, 0.12);
-      hotEls[1].style.display = (n > 1 && !(SCENES[state.scene] || {}).photoOnly) ? '' : 'none';
+      hotEls[1].style.display = n > 1 ? '' : 'none';
     }
 
     panelsMeshes = panels.map((p) => p.mesh);
@@ -682,14 +682,10 @@ function init() {
     setPhoto(sc);
 
     root.visible = !sc.photoOnly;   // real photo scene: no superimposed 3D film
+    const stageEl = document.getElementById('vstage');
+    if (stageEl) stageEl.classList.toggle('photo-mode', !!sc.photoOnly);
     const pn = document.getElementById('photoNotes');
     if (pn) pn.hidden = !sc.photoOnly;
-    /* hide 3D hotspots and dimension overlay in photo-only scene */
-    hotEls.forEach((h) => { h.style.display = sc.photoOnly ? 'none' : ''; });
-    const dimSvg = document.getElementById('vdim');
-    if (dimSvg) dimSvg.style.display = sc.photoOnly ? 'none' : '';
-    const shadow = document.getElementById('vshadow');
-    if (shadow) shadow.style.display = sc.photoOnly ? 'none' : '';
     const vbar = document.getElementById('vbar');
     if (vbar) vbar.style.opacity = sc.photoOnly ? '.45' : '';
     const vscene = document.getElementById('vscene');
