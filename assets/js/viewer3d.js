@@ -1,5 +1,5 @@
 /* AILISI — interactive 3D stage.
-   The blind is modelled from the real product rule: panels are split at 1.20 m
+   The blind is modelled from AILISI real product rule: stocked panel widths (90-300 cm) plus 10/20 cm joiners
    and every seam gets one 10 cm zip joiner. Width, drop and frame colour are
    live; each bay can be lifted on its own. */
 
@@ -113,7 +113,6 @@ function init() {
   const COLOURS = { anthracite: 0x232a33, black: 0x15161a, white: 0xe8e5dc };
   const FRAME_EN = { anthracite: 'Anthracite', black: 'Black', white: 'White' };
   const FRAME_ZH = { anthracite: '深灰', black: '黑色', white: '白色' };
-  const MAX_PANEL = 1.2;
 
   /* A/B comparison + take-off action elements */
   const abEl = document.getElementById('vab');
@@ -281,7 +280,43 @@ function init() {
   const hotEls = [...stage.querySelectorAll('.hot')];
   const anchors = hotEls.map(() => new THREE.Vector3());
 
-  const panelCount = (w) => Math.max(1, Math.ceil((w - 0.02) / MAX_PANEL));
+  /* AILISI real rule: panels come in 8 stocked widths; joiners add 10 or 20 cm.
+     Pick the combination that hits the opening exactly, fewest panels first. */
+  const STOCK_W = [0.9, 1.2, 1.5, 1.8, 2.1, 2.4, 2.7, 3.0];
+  const JOINER_W = [0.10, 0.20];
+  function stockSplit(w) {
+    let best = null;
+    const combos = (arr, k, start, out, all) => {
+      if (out.length === k) { all.push(out.slice()); return; }
+      for (let i = start; i < arr.length; i++) { out.push(arr[i]); combos(arr, k, i + 1, out, all); out.pop(); }
+    };
+    for (let n = 1; n <= 5; n++) {
+      const all = []; combos(STOCK_W, n, 0, [], all);
+      const jn = Math.max(0, n - 1);
+      const jcombos = [[]];
+      for (let k = 0; k < jn; k++) {
+        const next = [];
+        jcombos.forEach(c => JOINER_W.forEach(jw => next.push(c.concat(jw))));
+        jcombos.length = 0; jcombos.push(...next);
+      }
+      for (const combo of all) for (const jw of jcombos) {
+        const total = combo.reduce((a, b) => a + b, 0) + jw.reduce((a, b) => a + b, 0);
+        if (Math.abs(total - w) < 0.005) {
+          const score = [n, jw.length, Math.max(0, ...jw)];
+          if (!best || score[0] < best.score[0] ||
+              (score[0] === best.score[0] && score[1] < best.score[1]) ||
+              (score[0] === best.score[0] && score[1] === best.score[1] && score[2] < best.score[2])) {
+            best = { score, panels: combo.slice(), joiners: jw.slice(), total };
+          }
+        }
+      }
+    }
+    if (best) return best;
+    // fallback: nearest single stock width or simple 1.2 m split (rare)
+    const nearest = STOCK_W.reduce((a, b) => Math.abs(b - w) < Math.abs(a - w) ? b : a, STOCK_W[0]);
+    return { score: [1,0,0], panels: [nearest], joiners: [], total: nearest };
+  }
+  const panelCount = (w) => stockSplit(w).panels.length;
 
   function disposeTree(obj) {
     obj.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
@@ -295,9 +330,15 @@ function init() {
     }
     panels = [];
 
-    const n = panelCount(state.w);
-    const pw = state.w / n;
+    const split = stockSplit(state.w);
+    const n = split.panels.length;
     const drop = state.drop;
+    let acc = -state.w / 2;
+    const panelX = [];   // [centreX, width] per panel
+    split.panels.forEach((pw, i) => {
+      panelX.push([acc + pw / 2, pw]);
+      acc += pw + (split.joiners[i] || 0);
+    });
 
     /* top beam + bottom rail */
     const beam = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.28, 0.11, 0.2), matFrame);
@@ -308,16 +349,20 @@ function init() {
     rail.position.set(0, 0.03, 0.07);
     root.add(rail);
 
-    /* posts at each end and each seam */
-    for (let i = 0; i <= n; i++) {
+    /* posts at each panel boundary (real widths, not even split) */
+    panelX.forEach(([cx0, w0]) => {
       const post = new THREE.Mesh(new THREE.BoxGeometry(0.075, drop + 0.11, 0.15), matFrame);
-      post.position.set(-state.w / 2 + i * pw, (drop + 0.11) / 2, 0.07);
+      post.position.set(cx0 - w0 / 2, (drop + 0.11) / 2, 0.07);
       root.add(post);
-    }
+    });
+    const endPost = new THREE.Mesh(new THREE.BoxGeometry(0.075, drop + 0.11, 0.15), matFrame);
+    const lastX = panelX[n - 1][0] + panelX[n - 1][1] / 2;
+    endPost.position.set(lastX, (drop + 0.11) / 2, 0.07);
+    root.add(endPost);
 
     /* panels + zip edges + weighted bar */
     for (let i = 0; i < n; i++) {
-      const cx = -state.w / 2 + pw * (i + 0.5);
+      const cx = panelX[i][0], pw = panelX[i][1];
       const pg = new THREE.Group();
       root.add(pg);
 
@@ -342,15 +387,16 @@ function init() {
       bar.position.set(cx, 0.05, 0.016);
       pg.add(bar);
 
-      panels.push({ g: pg, mesh, target: wasOpen ? 1 : 0, value: wasOpen ? 1 : 0 });
+      panels.push({ g: pg, mesh, cx, pw, target: wasOpen ? 1 : 0, value: wasOpen ? 1 : 0 });
     }
 
     /* hotspots follow the geometry */
     if (anchors.length === 4) {
-      anchors[0].set(-state.w / 2 + pw * 0.5, drop * 0.62, 0.12);
-      anchors[1].set(-state.w / 2 + pw, drop * 0.42, 0.14);
-      anchors[2].set(-state.w / 2, drop * 0.9, 0.16);
-      anchors[3].set(-state.w / 2 + pw * 1.5, 0.1, 0.12);
+      const x0 = panelX[0][0] - panelX[0][1] / 2;
+      anchors[0].set(panelX[0][0], drop * 0.62, 0.12);
+      anchors[1].set(n > 1 ? panelX[1][0] - panelX[1][1] / 2 : x0 + panelX[0][1], drop * 0.42, 0.14);
+      anchors[2].set(x0, drop * 0.9, 0.16);
+      anchors[3].set(panelX[Math.min(1, n - 1)][0], 0.1, 0.12);
       hotEls[1].style.display = n > 1 ? '' : 'none';
     }
 
@@ -394,15 +440,17 @@ function init() {
 
   function updateTakeoff() {
     const zh = window.lang === 'zh';
-    const n = panelCount(state.w), j = n - 1, pw = state.w / n;
+    const split = stockSplit(state.w);
+    const n = split.panels.length, j = split.joiners.length;
+    const panelList = split.panels.map(x => Math.round(x * 100) + ' cm').join(' + ');
     const area = state.w * state.drop;
     const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
     set('bDim', state.w.toFixed(2) + ' × ' + state.drop.toFixed(2));
-    set('bPanels', n + ' × ' + pw.toFixed(2) + ' m');
-    set('bJoiners', j + ' × 10 × 210 cm');
+    set('bPanels', n + ' × [' + panelList + ']');
+    set('bJoiners', j ? split.joiners.map(x => Math.round(x * 100)).join(' + ') + ' × 210 cm' : 'none');
     set('bArea', area.toFixed(2) + ' m²');
-    set('bWeight', '≈ ' + (area * 0.98).toFixed(1) + ' kg');
+    set('bWeight', '≈ ' + (area * 1.05).toFixed(1) + ' kg');
     set('bFrame', zh ? FRAME_ZH[state.colour] : FRAME_EN[state.colour]);
     const sc = SCENES[state.scene] || SCENES.terrace;
     set('bScene', zh ? sc.zh : sc.en);
@@ -412,16 +460,16 @@ function init() {
       let txt;
       if (state.w > 8.1) {
         txt = zh
-          ? '<strong>超过 8 m。</strong>建议分成两榀，中间加一根立柱——单片仍保持在 1.20 m 以内。'
-          : '<strong>Over 8 m.</strong> Split it into two bays with a centre post — that keeps every panel inside 1.20 m.';
+          ? '<strong>超过 8 m。</strong>建议分成两榀，中间加一根立柱——每片采用爱丽丝标准宽度。'
+          : '<strong>Over 8 m.</strong> Split it into two bays with a centre post — using AILISI stocked panel widths.';
       } else if (state.drop > 2.9) {
         txt = zh
           ? '<strong>帘高 ' + state.drop.toFixed(2) + ' m。</strong>建议增加中横梁，控制高处风摆。'
           : '<strong>' + state.drop.toFixed(2) + ' m drop.</strong> Add a mid rail to control wind movement at that height.';
       } else {
         txt = zh
-          ? '开口自动分为 <strong>' + n + ' 片</strong>，单片 ' + pw.toFixed(2) + ' m（限值 1.20 m），配 ' + j + ' 条连接件。'
-          : 'Auto-split into <strong>' + n + ' panels</strong> at ' + pw.toFixed(2) + ' m each (limit 1.20 m), with ' + j + ' joiner' + (j === 1 ? '' : 's') + '.';
+          ? '按爱丽丝标准宽度分为 <strong>' + n + ' 片</strong>：' + panelList + '，配 ' + j + ' 条连接件。'
+          : 'AILISI stock widths: <strong>' + n + ' panels</strong> of ' + panelList + ', with ' + j + ' joiner' + (j === 1 ? '' : 's') + '.';
       }
       note.innerHTML = txt;
       const openBays = panels.filter((p) => p.target > 0.5).length;
@@ -684,8 +732,7 @@ function init() {
     }
     const p = panels[hovered];
     if (!p) return;
-    const n = panelCount(state.w), pw = state.w / n;
-    const cx = -state.w / 2 + pw * (hovered + 0.5);
+    const cx = p.cx, pw = p.pw;
     const a = proj(cx - pw / 2 + 0.012, state.drop * (1 - 0.9 * p.value), 0.1);
     const b = proj(cx + pw / 2 - 0.012, state.drop, 0.1);
     if (bayEl) {
@@ -875,7 +922,9 @@ function init() {
   function printSpec() {
     const zh = window.lang === 'zh';
     const sc = SCENES[state.scene] || SCENES.terrace;
-    const n = panelCount(state.w), j = n - 1, pw = state.w / n;
+    const split = stockSplit(state.w);
+    const n = split.panels.length, j = split.joiners.length;
+    const panelList = split.panels.map(x => Math.round(x * 100) + ' cm').join(' + ');
     const area = state.w * state.drop;
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -883,14 +932,14 @@ function init() {
 
     const rows = [
       [L('Opening', '开口尺寸'), state.w.toFixed(2) + ' × ' + state.drop.toFixed(2) + ' m'],
-      [L('Panels', '帘片数'), n + ' × ' + pw.toFixed(2) + ' m'],
-      [L('Zip joiners', '拉链连接件'), j + ' × 10 × 210 cm'],
+      [L('Panels', '帘片数'), n + ' × [' + panelList + ']'],
+      [L('Zip joiners', '拉链连接件'), j ? split.joiners.map(x => Math.round(x * 100)).join(' + ') + ' × 210 cm' : 'none'],
       [L('Film area', '膜材面积'), area.toFixed(2) + ' m²'],
-      [L('Film weight', '膜材重量'), '≈ ' + (area * 0.98).toFixed(1) + ' kg'],
+      [L('Film weight', '膜材重量'), '≈ ' + (area * 1.05).toFixed(1) + ' kg'],
       [L('Frame finish', '边框颜色'), esc(zh ? FRAME_ZH[state.colour] : FRAME_EN[state.colour])],
       [L('Scene', '场景'), esc(zh ? sc.zh : sc.en)],
-      [L('Film', '膜材'), L('0.7 mm optical clear PVC, UV stabilised, welded zip edge on both sides.',
-        '0.7 毫米光学透明 PVC，抗紫外线，两侧焊接拉链边。')]
+      [L('Film', '膜材'), L('0.75 mm heavy-duty PVC, UV stabilised, 0.4 mm welded zip edge on both sides.',
+        '0.75 毫米加厚 PVC，抗紫外线，两侧 0.4 毫米焊接拉链边。')]
     ];
 
     const now = new Date();
@@ -929,7 +978,7 @@ function init() {
       '<img class="shot" src="' + img + '" alt="">' +
       '<div class="big"><div>' + L('Opening width', '开口宽度') + '<b>' + state.w.toFixed(2) + ' m</b></div>' +
       '<div>' + L('Drop', '帘高') + '<b>' + state.drop.toFixed(2) + ' m</b></div>' +
-      '<div>' + L('Panels', '帘片') + '<b>' + n + ' × ' + pw.toFixed(2) + ' m</b></div>' +
+      '<div>' + L('Panels', '帘片') + '<b>' + n + ' × [' + panelList + ']</b></div>' +
       '<div>' + L('Film area', '膜材面积') + '<b>' + area.toFixed(2) + ' m²</b></div></div>' +
       '<table>' + rows.map((r) => '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>').join('') + '</table>' +
       '<div class="ft">' + L(
