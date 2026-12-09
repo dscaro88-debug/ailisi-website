@@ -85,7 +85,7 @@ function init() {
       quad: { x0: 0.190, y0: 0.310, x1: 0.753, y1: 0.520 },
       focus: { x: 0.470, y: 0.415 }, zoom: 1.10, drop: 2.20,
       key: 0xfff2dc, keyI: 3.6, hemiI: 0.55, rimI: 0.50, exp: 1.00,
-      photoOnly: true
+      hideFrame: true
     },
     cafe: {
       en: 'Café frontage', zh: '咖啡外摆',
