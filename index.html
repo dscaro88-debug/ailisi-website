@@ -9,7 +9,7 @@
 <meta property="og:description" content="Keep the view, the light and the season. Clear PVC panels, joiners and extenders on one zip edge.">
 <meta property="og:image" content="assets/media/g01_pergola_cafe.webp">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261209b">
 </head>
 <body>
 
@@ -426,6 +426,12 @@
         <button class="swb" data-colour="black" aria-label="Black"><i style="background:#1b1b1b"></i></button>
         <button class="swb" data-colour="white" aria-label="White"><i style="background:#f1efe8"></i></button>
       </div>
+      <div class="vbar-g">
+        <span class="k" data-en="Film" data-zh="膜材">Film</span>
+        <button class="swb film-sw on" data-film="clear" aria-label="Clear PVC"><i style="background:linear-gradient(135deg,#ffffff,#dceaf0)"></i></button>
+        <button class="swb film-sw" data-film="brown" aria-label="Brown PVC"><i style="background:linear-gradient(135deg,#b98a52,#6b4a24)"></i></button>
+        <span class="film-lb" id="vFilmLb" data-en="Clear" data-zh="透明">Clear</span>
+      </div>
       </div>
       </div>
 
@@ -436,6 +442,7 @@
         <div class="vbom-row"><span data-en="Zip joiners" data-zh="拉链连接件">Zip joiners</span><b id="bJoiners">3 × 10 × 210 cm</b></div>
         <div class="vbom-row"><span data-en="Film area" data-zh="膜材面积">Film area</span><b id="bArea">11.44 m²</b></div>
         <div class="vbom-row"><span data-en="Film weight" data-zh="膜材重量">Film weight</span><b id="bWeight">≈ 11.2 kg</b></div>
+        <div class="vbom-row"><span data-en="Film" data-zh="膜材">Film</span><b id="bFilm">Clear PVC</b></div>
         <div class="vbom-row"><span data-en="Frame" data-zh="边框">Frame</span><b id="bFrame">Anthracite</b></div>
         <div class="vbom-row"><span data-en="Scene" data-zh="场景">Scene</span><b id="bScene">Terrace</b></div>
         <button class="vbom-fit" id="bFit" hidden></button>
@@ -666,11 +673,11 @@
 </footer>
 
 <div id="toast"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261209b"></script>
 <script type="importmap">
 {"imports":{"three":"./assets/js/three.module.js","three/addons/":"./assets/js/addons/"}}
 </script>
-<script type="module" src="assets/js/viewer3d.js"></script>
+<script type="module" src="assets/js/viewer3d.js?v=20261209b"></script>
 <script>
 setTimeout(function(){
   var s = document.getElementById('vstage');

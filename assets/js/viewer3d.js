@@ -109,10 +109,14 @@ function init() {
     }
   };
 
-  const state = { w: 5.3, drop: 2.4, colour: 'anthracite', scene: 'terrace' };
+  const state = { w: 5.3, drop: 2.4, colour: 'anthracite', film: 'clear', scene: 'terrace' };
   const COLOURS = { anthracite: 0x232a33, black: 0x15161a, white: 0xe8e5dc };
   const FRAME_EN = { anthracite: 'Anthracite', black: 'Black', white: 'White' };
   const FRAME_ZH = { anthracite: '深灰', black: '黑色', white: '白色' };
+  const FILMS = { clear: { color: 0xf7fcff, opacity: 1, en: 'Clear PVC', zh: '透明 PVC' },
+                  brown: { color: 0x8a5f34, opacity: 0.62, en: 'Brown PVC', zh: '茶色 PVC' } };
+  const FILM_EN = { clear: 'Clear', brown: 'Brown' };
+  const FILM_ZH = { clear: '透明', brown: '茶色' };
 
   /* A/B comparison + take-off action elements */
   const abEl = document.getElementById('vab');
@@ -170,6 +174,7 @@ function init() {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (saved && typeof saved === 'object') {
         if (COLOURS[saved.colour]) state.colour = saved.colour;
+        if (FILMS[saved.film]) state.film = saved.film;
         if (SCENES[saved.scene]) state.scene = saved.scene;
         if (isFinite(saved.w)) state.w = THREE.MathUtils.clamp(saved.w, 2, 8.4);
         if (isFinite(saved.drop)) state.drop = THREE.MathUtils.clamp(saved.drop, 1.6, 3);
@@ -178,6 +183,7 @@ function init() {
     } catch (e) { /* private mode or corrupt payload — fall through to defaults */ }
   }
   if (COLOURS[qs.get('c')]) state.colour = qs.get('c');
+  if (FILMS[qs.get('f')]) state.film = qs.get('f');
   if (SCENES[qs.get('s')]) state.scene = qs.get('s');
   if (!restored) {
     state.drop = SCENES[state.scene].drop;
@@ -263,6 +269,19 @@ function init() {
     matGlass.roughness = 0.03;
     matGlass.envMapIntensity = 0.9;
   }
+
+  function applyFilm() {
+    const f = FILMS[state.film] || FILMS.clear;
+    matGlass.color.setHex(f.color);
+    if (W() < 640) matGlass.opacity = 0.10 * f.opacity;
+    else {
+      /* transmission stays physical; tint comes from colour + attenuation */
+      matGlass.transmission = state.film === 'brown' ? 0.72 : 1;
+      matGlass.thickness = state.film === 'brown' ? 0.05 : 0.006;
+      matGlass.roughness = state.film === 'brown' ? 0.05 : 0.012;
+    }
+  }
+  applyFilm();
 
   const matSheen = new THREE.MeshBasicMaterial({
     map: sheenTexture(), transparent: true, opacity: 0.35,
@@ -360,34 +379,48 @@ function init() {
     endPost.position.set(lastX, (drop + 0.11) / 2, 0.07);
     root.add(endPost);
 
-    /* panels + zip edges + weighted bar */
+    /* panels: a film group that rolls up into a top roller + the roller itself */
+    const matRoll = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.35, metalness: 0.55 });
     for (let i = 0; i < n; i++) {
       const cx = panelX[i][0], pw = panelX[i][1];
-      const pg = new THREE.Group();
+      const pg = new THREE.Group();       // whole bay (for raycast)
       root.add(pg);
 
+      /* film group — anchored at the TOP (y = drop), scales down toward it */
+      const film = new THREE.Group();
+      film.position.set(0, drop, 0);
+      pg.add(film);
+
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(pw - 0.012, drop, 0.008), matGlass);
-      mesh.position.set(cx, drop / 2, 0);
+      mesh.position.set(cx, -drop / 2, 0);
       mesh.renderOrder = 2;
       mesh.userData.panel = i;
-      pg.add(mesh);
+      film.add(mesh);
 
       const sheen = new THREE.Mesh(new THREE.PlaneGeometry(pw - 0.012, drop), matSheen);
-      sheen.position.set(cx, drop / 2, 0.006);
+      sheen.position.set(cx, -drop / 2, 0.006);
       sheen.renderOrder = 3;
-      pg.add(sheen);
+      film.add(sheen);
 
       [-1, 1].forEach((s) => {
-        const zip = new THREE.Mesh(new THREE.BoxGeometry(0.05, drop, 0.014), matZip);
-        zip.position.set(cx + s * (pw / 2 - 0.016), drop / 2, 0.012);
-        pg.add(zip);
+        const zip = new THREE.Mesh(new THREE.BoxGeometry(0.038, drop, 0.014), matZip);
+        zip.position.set(cx + s * (pw / 2 - 0.016), -drop / 2, 0.012);
+        film.add(zip);
       });
 
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(pw - 0.09, 0.045, 0.02), matZip);
-      bar.position.set(cx, 0.05, 0.016);
-      pg.add(bar);
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(pw - 0.09, 0.04, 0.02), matZip);
+      bar.position.set(cx, -drop + 0.03, 0.016);
+      film.add(bar);
 
-      panels.push({ g: pg, mesh, cx, pw, target: wasOpen ? 1 : 0, value: wasOpen ? 1 : 0 });
+      /* rolled-up bundle at the top — grows as the film winds on */
+      const roll = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, pw - 0.04, 16), matRoll);
+      roll.rotation.z = Math.PI / 2;
+      roll.position.set(cx, drop - 0.02, 0.02);
+      roll.scale.set(1, 1, 0.001);
+      pg.add(roll);
+
+      panels.push({ g: pg, film, roll, mesh, cx, pw,
+                    target: wasOpen ? 1 : 0, value: wasOpen ? 1 : 0 });
     }
 
     /* hotspots follow the geometry */
@@ -451,6 +484,7 @@ function init() {
     set('bJoiners', j ? split.joiners.map(x => Math.round(x * 100)).join(' + ') + ' × 210 cm' : 'none');
     set('bArea', area.toFixed(2) + ' m²');
     set('bWeight', '≈ ' + (area * 1.05).toFixed(1) + ' kg');
+    set('bFilm', (zh ? FILM_ZH[state.film] : FILM_EN[state.film]) + ' PVC');
     set('bFrame', zh ? FRAME_ZH[state.colour] : FRAME_EN[state.colour]);
     const sc = SCENES[state.scene] || SCENES.terrace;
     set('bScene', zh ? sc.zh : sc.en);
@@ -683,6 +717,20 @@ function init() {
     });
   });
 
+  sec.querySelectorAll('.film-sw').forEach((b) => {
+    b.addEventListener('click', () => {
+      const name = b.dataset.film;
+      if (!FILMS[name]) return;
+      state.film = name;
+      applyFilm();
+      sec.querySelectorAll('.film-sw').forEach((x) => x.classList.toggle('on', x === b));
+      const lb = document.getElementById('vFilmLb');
+      if (lb) lb.textContent = window.lang === 'zh' ? FILM_ZH[name] : FILM_EN[name];
+      updateTakeoff();
+      persist();
+    });
+  });
+
   const fitBtn = document.getElementById('bFit');
   if (fitBtn) fitBtn.addEventListener('click', () => {
     const sc = SCENES[state.scene] || SCENES.terrace;
@@ -697,6 +745,9 @@ function init() {
 
   /* keep the UI in sync with any deep-linked state */
   sec.querySelectorAll('.swb').forEach((x) => x.classList.toggle('on', x.dataset.colour === state.colour));
+  sec.querySelectorAll('.film-sw').forEach((x) => x.classList.toggle('on', x.dataset.film === state.film));
+  const flb = document.getElementById('vFilmLb');
+  if (flb) flb.textContent = window.lang === 'zh' ? FILM_ZH[state.film] : FILM_EN[state.film];
   const hasSize = !isNaN(qw) || !isNaN(qh);
   /* a restored session keeps its own width/drop — only snap to the photo
      opening when nothing was saved and no size came in through the link */
@@ -733,7 +784,7 @@ function init() {
     const p = panels[hovered];
     if (!p) return;
     const cx = p.cx, pw = p.pw;
-    const a = proj(cx - pw / 2 + 0.012, state.drop * (1 - 0.9 * p.value), 0.1);
+    const a = proj(cx - pw / 2 + 0.012, state.drop * (1 - 0.96 * p.value), 0.1);
     const b = proj(cx + pw / 2 - 0.012, state.drop, 0.1);
     if (bayEl) {
       bayEl.classList.add('on');
@@ -842,9 +893,11 @@ function init() {
     const dt = Math.min(clock.getDelta(), 0.05);
     panels.forEach((p) => {
       p.value += (p.target - p.value) * Math.min(1, dt * 4.2);
-      const k = 1 - 0.9 * p.value;
-      p.g.scale.y = k;
-      p.g.position.y = state.drop * (1 - k);
+      const k = 1 - 0.96 * p.value;          // film shrinks toward the top
+      p.film.scale.y = k;
+      const r = 0.02 + 0.98 * p.value;        // roller bundle grows as film winds on
+      p.roll.scale.set(r, 1, r);
+      p.roll.visible = p.value > 0.02;
     });
 
     controls.update();
@@ -938,8 +991,9 @@ function init() {
       [L('Film weight', '膜材重量'), '≈ ' + (area * 1.05).toFixed(1) + ' kg'],
       [L('Frame finish', '边框颜色'), esc(zh ? FRAME_ZH[state.colour] : FRAME_EN[state.colour])],
       [L('Scene', '场景'), esc(zh ? sc.zh : sc.en)],
-      [L('Film', '膜材'), L('0.75 mm heavy-duty PVC, UV stabilised, 0.4 mm welded zip edge on both sides.',
-        '0.75 毫米加厚 PVC，抗紫外线，两侧 0.4 毫米焊接拉链边。')]
+      [L('Film', '膜材'), (zh ? FILMS[state.film].zh : FILMS[state.film].en) + ' — ' +
+        L('0.75 mm, UV stabilised, welded zip edge both sides.',
+          '0.75 毫米，抗紫外线，两侧焊接拉链边。')]
     ];
 
     const now = new Date();
