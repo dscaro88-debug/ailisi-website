@@ -84,7 +84,8 @@ function init() {
       img: 'assets/media/scene-pool-original.webp', iw: 1500, ih: 1000,
       quad: { x0: 0.190, y0: 0.310, x1: 0.753, y1: 0.520 },
       focus: { x: 0.470, y: 0.415 }, zoom: 1.10, drop: 2.20,
-      key: 0xfff2dc, keyI: 3.6, hemiI: 0.55, rimI: 0.50, exp: 1.00
+      key: 0xfff2dc, keyI: 3.6, hemiI: 0.55, rimI: 0.50, exp: 1.00,
+      photoOnly: true
     },
     cafe: {
       en: 'Café frontage', zh: '咖啡外摆',
@@ -430,7 +431,7 @@ function init() {
       anchors[1].set(n > 1 ? panelX[1][0] - panelX[1][1] / 2 : x0 + panelX[0][1], drop * 0.42, 0.14);
       anchors[2].set(x0, drop * 0.9, 0.16);
       anchors[3].set(panelX[Math.min(1, n - 1)][0], 0.1, 0.12);
-      hotEls[1].style.display = n > 1 ? '' : 'none';
+      hotEls[1].style.display = (n > 1 && !(SCENES[state.scene] || {}).photoOnly) ? '' : 'none';
     }
 
     panelsMeshes = panels.map((p) => p.mesh);
@@ -680,6 +681,20 @@ function init() {
     if (vbg) vbg.style.backgroundImage = 'url("' + sc.img + '")';
     setPhoto(sc);
 
+    root.visible = !sc.photoOnly;   // real photo scene: no superimposed 3D film
+    const pn = document.getElementById('photoNotes');
+    if (pn) pn.hidden = !sc.photoOnly;
+    /* hide 3D hotspots and dimension overlay in photo-only scene */
+    hotEls.forEach((h) => { h.style.display = sc.photoOnly ? 'none' : ''; });
+    const dimSvg = document.getElementById('vdim');
+    if (dimSvg) dimSvg.style.display = sc.photoOnly ? 'none' : '';
+    const shadow = document.getElementById('vshadow');
+    if (shadow) shadow.style.display = sc.photoOnly ? 'none' : '';
+    const vbar = document.getElementById('vbar');
+    if (vbar) vbar.style.opacity = sc.photoOnly ? '.45' : '';
+    const vscene = document.getElementById('vscene');
+    /* keep scene buttons usable, but dim the size/colour controls on photo-only */
+    sec.querySelectorAll('.vs').forEach((b) => b.classList.toggle('on', b.dataset.scene === state.scene));
     key.color.setHex(sc.key);
     key.intensity = sc.keyI;
     key.position.set(-5.2, sc.keyI > 3.6 ? 7.4 : 4.6, 5.2);
@@ -688,7 +703,6 @@ function init() {
     renderer.toneMappingExposure = sc.exp;
     matSheen.opacity = sc.keyI < 3 ? 0.25 : 0.16;
 
-    sec.querySelectorAll('.vs').forEach((b) => b.classList.toggle('on', b.dataset.scene === state.scene));
     build();
   }
 

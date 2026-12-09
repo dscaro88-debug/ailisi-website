@@ -858,3 +858,13 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 /* film colour swatches */
 .film-sw i{border:1px solid rgba(255,255,255,.25)}
 .film-lb{font-size:11px;color:var(--muted);margin-left:2px;min-width:34px}
+
+/* real-photo scene annotations */
+.photo-notes{position:absolute;inset:0;pointer-events:none;z-index:4}
+.photo-notes[hidden]{display:none}
+.photo-notes .pn{position:absolute;display:flex;flex-direction:column;background:rgba(0,11,23,.85);border-left:3px solid var(--gold);padding:9px 13px;color:#fff}
+.photo-notes .pn b{font-size:12px;letter-spacing:.08em}
+.photo-notes .pn small{font-size:11px;opacity:.85;margin-top:2px}
+.photo-notes .pn.up{left:30%;top:52%}
+.photo-notes .pn.down{right:8%;top:70%}
+@media(max-width:700px){.photo-notes .pn.up{left:16%;top:46%}.photo-notes .pn.down{right:4%;top:66%}.photo-notes .pn b{font-size:10px}.photo-notes .pn small{font-size:9px}}
