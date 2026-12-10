@@ -6,7 +6,7 @@
 <title>Custom — configure your clear PVC opening | AILISI</title>
 <meta name="description" content="Set your opening width and drop. The AILISI configurator splits it into clear PVC panels, counts the zip joiners and writes a specification you can send straight to the factory.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=20261209l">
+<link rel="stylesheet" href="styles.css?v=20261210a">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
         <p class="caps" data-en="Configurator" data-zh="配置器">Configurator</p>
         <h2 class="h2" data-en="Five steps to a specification." data-zh="五步，得到一份规格。">Five steps to a specification.</h2>
       </div>
-      <p data-en="Panels come in AILISI stock widths. Your opening decides the combination, and the combination decides how many joiners travel with the set." data-zh="帘片采用爱丽丝标准宽度。你的开口决定组合方式，组合方式决定这一套要配几条连接件。">Panels come in AILISI stock widths. Your opening decides the combination, and the combination decides how many joiners travel with the set.</p>
+      <p data-en="Pick from AILISI stock sizes — eight panel widths (90–300 cm), two drops (210 / 240 cm). Panels join with a 10 cm zip joiner. Need a size outside this range? Ask us for a quote." data-zh="从爱丽丝标准规格中选择——8 种帘片宽度（90–300 厘米）、2 种高度（210/240 厘米），用 10 厘米连接件拼接。需要范围外尺寸？请联系我们报价。">Pick from AILISI stock sizes — eight panel widths (90–300 cm), two drops (210 / 240 cm). Panels join with a 10 cm zip joiner. Need a size outside this range? Ask us for a quote.</p>
     </div>
 
     <div class="cfg">
@@ -75,27 +75,51 @@
         <div class="cfg-step">
           <div class="sn"><b>01</b><h3 data-en="Where it goes" data-zh="安装位置">Where it goes</h3><em data-en="sets a starting size" data-zh="给出起始尺寸">sets a starting size</em></div>
           <div class="chips" data-group="space">
-            <button class="chip on" data-val="patio" data-w="4.40" data-h="2.60"><span data-en="Patio &amp; deck" data-zh="露台与平台">Patio &amp; deck</span></button>
-            <button class="chip" data-val="balcony" data-w="3.00" data-h="2.30"><span data-en="Balcony" data-zh="阳台">Balcony</span></button>
-            <button class="chip" data-val="cafe" data-w="6.60" data-h="2.40"><span data-en="Café frontage" data-zh="咖啡馆外摆">Café frontage</span></button>
-            <button class="chip" data-val="door" data-w="1.00" data-h="2.10"><span data-en="Doorway" data-zh="门洞">Doorway</span></button>
-            <button class="chip" data-val="window" data-w="3.30" data-h="2.70"><span data-en="Window bank" data-zh="整排窗户">Window bank</span></button>
+            <button class="chip on" data-val="patio"><span data-en="Patio &amp; deck" data-zh="露台与平台">Patio &amp; deck</span></button>
+            <button class="chip" data-val="balcony"><span data-en="Balcony" data-zh="阳台">Balcony</span></button>
+            <button class="chip" data-val="cafe"><span data-en="Café frontage" data-zh="咖啡馆外摆">Café frontage</span></button>
+            <button class="chip" data-val="door"><span data-en="Doorway" data-zh="门洞">Doorway</span></button>
+            <button class="chip" data-val="window"><span data-en="Window bank" data-zh="整排窗户">Window bank</span></button>
           </div>
         </div>
 
         <!-- 02 -->
         <div class="cfg-step">
           <div class="sn"><b>02</b><h3 data-en="The opening" data-zh="开口尺寸">The opening</h3><em data-en="outside face to outside face" data-zh="外框到外框">outside face to outside face</em></div>
-          <div class="srow">
-            <label for="rW" data-en="Width" data-zh="宽度">Width</label>
-            <input type="range" id="rW" min="0.9" max="9" step="0.05" value="4.40">
-            <output id="oW">4.40 m</output>
+          <div class="stock-block">
+            <p class="stock-label" data-en="1 · Panel drop (stock)" data-zh="1 · 帘片高度（标准）">1 · Panel drop (stock)</p>
+            <div class="chips" id="dropChips">
+              <button class="chip on" data-h="2.40"><span>240 cm</span></button>
+              <button class="chip" data-h="2.10"><span>210 cm</span></button>
+            </div>
           </div>
-          <div class="srow">
-            <label for="rH" data-en="Drop" data-zh="高度">Drop</label>
-            <input type="range" id="rH" min="1" max="3.2" step="0.05" value="2.60">
-            <output id="oH">2.60 m</output>
+          <div class="stock-block">
+            <p class="stock-label" data-en="2 · Panel width (stock)" data-zh="2 · 单片宽度（标准）">2 · Panel width (stock)</p>
+            <div class="chips" id="widthChips">
+              <button class="chip" data-pw="0.90"><span>90</span></button>
+              <button class="chip on" data-pw="1.20"><span>120</span></button>
+              <button class="chip" data-pw="1.50"><span>150</span></button>
+              <button class="chip" data-pw="1.80"><span>180</span></button>
+              <button class="chip" data-pw="2.10"><span>210</span></button>
+              <button class="chip" data-pw="2.40"><span>240</span></button>
+              <button class="chip" data-pw="2.70"><span>270</span></button>
+              <button class="chip" data-pw="3.00"><span>300</span></button>
+            </div>
           </div>
+          <div class="stock-block">
+            <p class="stock-label" data-en="3 · Number of panels" data-zh="3 · 帘片数量">3 · Number of panels</p>
+            <div class="chips" id="countChips">
+              <button class="chip on" data-n="1"><span>1</span></button>
+              <button class="chip" data-n="2"><span>2</span></button>
+              <button class="chip" data-n="3"><span>3</span></button>
+              <button class="chip" data-n="4"><span>4</span></button>
+            </div>
+          </div>
+          <div class="stock-summary">
+            <div><span data-en="Your opening" data-zh="你的开口">Your opening</span><b id="oW">1.20 m</b></div>
+            <div><span data-en="Drop" data-zh="高度">Drop</span><b id="oH">2.40 m</b></div>
+          </div>
+          <p class="stock-note" data-en="All panels are AILISI stock sizes (90–300 cm wide, 210 or 240 cm drop), joined by 10 cm zip joiners. Need another size? " data-zh="所有帘片均为爱丽丝标准规格（宽 90–300 厘米、高 210 或 240 厘米），用 10 厘米连接件拼接。需要其他尺寸？"><span data-en="All panels are AILISI stock sizes (90–300 cm wide, 210 or 240 cm drop), joined by 10 cm zip joiners. Need another size? " data-zh="所有帘片均为爱丽丝标准规格（宽 90–300 厘米、高 210 或 240 厘米），用 10 厘米连接件拼接。需要其他尺寸？">All panels are AILISI stock sizes (90–300 cm wide, 210 or 240 cm drop), joined by 10 cm zip joiners. Need another size? </span><a href="contact.html#inquiry" data-en="Ask us for a quote →" data-zh="请联系我们报价 →">Ask us for a quote →</a></p>
 
           <div class="elev">
             <svg id="elev" viewBox="0 106 620 258" role="img" aria-label="Front elevation of your opening"></svg>
@@ -184,7 +208,7 @@
       <h2 class="h2" data-en="One rule, applied honestly." data-zh="一条规则，如实执行。">One rule, applied honestly.</h2>
     </div>
     <div class="steps steps-3">
-      <div class="step reveal"><div class="n">01</div><h4 data-en="AILISI stock widths" data-zh="爱丽丝标准宽度">AILISI stock widths</h4><p data-en="Panels are made in eight stocked widths (90–300 cm). The opening is split into a combination of those widths, joined by 10 or 20 cm zip joiners — no odd millimetres to cut on site." data-zh="帘片采用 8 种标准宽度（90–300 厘米）。开口按标准宽度组合，用 10 或 20 厘米连接件拼接——现场无需裁切零碎尺寸。">Panels are made in eight stocked widths (90–300 cm). The opening is split into a combination of those widths, joined by 10 or 20 cm zip joiners — no odd millimetres to cut on site.</p></div>
+      <div class="step reveal"><div class="n">01</div><h4 data-en="AILISI stock widths" data-zh="爱丽丝标准宽度">AILISI stock widths</h4><p data-en="Every panel is an AILISI stock size: 90–300 cm wide and either 210 or 240 cm drop. Choose the width, drop and panel count above; a 10 cm zip joiner links each pair. Anything outside these sizes is made to order — just ask us." data-zh="每片帘都是爱丽丝标准规格：宽 90–300 厘米、高 210 或 240 厘米。在上面选宽度、高度和片数，片与片之间用 10 厘米连接件拼接。超出这些规格的按需定制——联系我们即可。">Every panel is an AILISI stock size: 90–300 cm wide and either 210 or 240 cm drop. Choose the width, drop and panel count above; a 10 cm zip joiner links each pair. Anything outside these sizes is made to order — just ask us.</p></div>
       <div class="step reveal"><div class="n">02</div><h4 data-en="One joiner per seam" data-zh="每道缝一条连接件">One joiner per seam</h4><p data-en="Four panels make three seams, so three 10 × 210 cm joiners ship with the set. No adaptors, no extra parts, nothing to guess at site." data-zh="四片帘有三道缝，所以随套发三条 10×210 厘米连接件。不需要转接件，现场不用猜。">Four panels make three seams, so three 10 × 210 cm joiners ship with the set. No adaptors, no extra parts, nothing to guess at site.</p></div>
       <div class="step reveal"><div class="n">03</div><h4 data-en="Checked before cutting" data-zh="裁剪前人工核对">Checked before cutting</h4><p data-en="Your spec lands with the people who cut the film. If a post falls in an awkward place, we come back with a better split before anything is welded." data-zh="你的规格直接交给裁膜的人。如果立柱位置不合适，我们会在焊接前给出更好的分片方案。">Your spec lands with the people who cut the film. If a post falls in an awkward place, we come back with a better split before anything is welded.</p></div>
     </div>
@@ -201,7 +225,7 @@
       </div>
       <div class="split-right reveal">
         <div class="faq">
-          <details open><summary data-en="What is the widest single panel?" data-zh="单片最宽能做多少？">What is the widest single panel?</summary><div class="a" data-en="300 cm. Wider openings are split into stocked widths — a 4.60 m opening becomes a 300 cm panel plus a 150 cm panel, joined by one 10 cm joiner." data-zh="300 厘米。更宽的开口按标准宽度组合——4.60 米开口是一片 300 厘米加一片 150 厘米，用一条 10 厘米连接件拼接。">300 cm. Wider openings are split into stocked widths — a 4.60 m opening becomes a 300 cm panel plus a 150 cm panel, joined by one 10 cm joiner.</div></details>
+          <details open><summary data-en="What is the widest single panel?" data-zh="单片最宽能做多少？">What is the widest single panel?</summary><div class="a" data-en="300 cm, with a 210 or 240 cm drop. Wider openings use several stock panels joined together — for example 300 + 150 cm panels with one 10 cm joiner give a 4.60 m span. Need a non-stock size? Contact us and we will quote it." data-zh="300 厘米，高度 210 或 240 厘米。更宽的开口用多片标准帘拼接——例如 300 + 150 厘米两片加一条 10 厘米连接件，跨度 4.60 米。需要非标尺寸？联系我们报价。">300 cm, with a 210 or 240 cm drop. Wider openings use several stock panels joined together — for example 300 + 150 cm panels with one 10 cm joiner give a 4.60 m span. Need a non-stock size? Contact us and we will quote it.</div></details>
           <details><summary data-en="Can I order a single spare panel?" data-zh="可以只订一片备用的吗？">Can I order a single spare panel?</summary><div class="a" data-en="Yes. The zip edge is identical across the range, so one panel plus one joiner repairs a bay without reordering the whole set." data-zh="可以。全系列共用同一种拉链边，一片帘加一条连接件就能修复一个开间，不必整套重订。">Yes. The zip edge is identical across the range, so one panel plus one joiner repairs a bay without reordering the whole set.</div></details>
           <details><summary data-en="Do you supply trade and projects?" data-zh="接受贸易商与工程项目吗？">Do you supply trade and projects?</summary><div class="a" data-en="We do. OEM labels, your cartons and mixed containers are all normal for us — send the specification and note that you are trade." data-zh="接受。OEM 标签、自有纸箱、混装柜对我们都是常规操作——发送规格时注明你是贸易商即可。">We do. OEM labels, your cartons and mixed containers are all normal for us — send the specification and note that you are trade.</div></details>
         </div>
@@ -260,18 +284,16 @@
 </footer>
 
 <div id="toast"></div>
-<script src="app.js?v=20261209l"></script>
+<script src="app.js?v=20261210a"></script>
 <script>
 (function(){
-  var state = { space:'patio', spaceName:'Patio & deck', spaceNameZh:'露台与平台', w:4.40, h:2.60,
+  var state = { space:'patio', spaceName:'Patio & deck', spaceNameZh:'露台与平台',
+                pw:1.20, n:1, h:2.40, w:1.20,
                 film:'clear', colour:'anthracite', mount:'ceiling', qty:1 };
 
   /* deep link from the 3D configurator: custom.html?w=5.20&h=2.80&c=black */
   (function(){
     var qs = new URLSearchParams(location.search);
-    var w = parseFloat(qs.get('w')), h = parseFloat(qs.get('h'));
-    if (!isNaN(w)) state.w = Math.min(9, Math.max(0.9, Math.round(w * 100) / 100));
-    if (!isNaN(h)) state.h = Math.min(3.2, Math.max(1, Math.round(h * 100) / 100));
     var c = qs.get('c');
     if (c === 'anthracite' || c === 'black' || c === 'white') state.colour = c;
   })();
@@ -287,38 +309,17 @@
 
   function zh(){ return (window.lang === 'zh'); }
   function T(a,b){ return zh() ? b : a; }
-  /* AILISI stock widths + 10/20 cm joiners */
-  var STOCK_W = [0.9,1.2,1.5,1.8,2.1,2.4,2.7,3.0];
-  var JOINER_W = [0.10,0.20];
-  function stockSplit(w){
-    var best=null;
-    function combos(arr,k,start,out,all){
-      if(out.length===k){all.push(out.slice());return;}
-      for(var i=start;i<arr.length;i++){out.push(arr[i]);combos(arr,k,i+1,out,all);out.pop();}
-    }
-    for(var n=1;n<=5;n++){
-      var all=[];combos(STOCK_W,n,0,[],all);
-      var jn=Math.max(0,n-1),jw=[[]];
-      for(var k=0;k<jn;k++){var nx=[];jw.forEach(function(c){JOINER_W.forEach(function(x){nx.push(c.concat(x));});});jw=nx;}
-      all.forEach(function(combo){jw.forEach(function(jws){
-        var total=combo.reduce(function(a,b){return a+b;},0)+jws.reduce(function(a,b){return a+b;},0);
-        if(Math.abs(total-w)<0.005){
-          var sc=[n,jws.length,Math.max.apply(null,[0].concat(jws))];
-          if(!best||sc[0]<best.sc[0]||(sc[0]===best.sc[0]&&sc[1]<best.sc[1])||(sc[0]===best.sc[0]&&sc[1]===best.sc[1]&&sc[2]<best.sc[2])){
-            best={sc:sc,panels:combo.slice(),joiners:jws.slice(),total:total};
-          }
-        }
-      });});
-    }
-    if(best)return best;
-    var near=STOCK_W.reduce(function(a,b){return Math.abs(b-w)<Math.abs(a-w)?b:a;},STOCK_W[0]);
-    return {sc:[1,0,0],panels:[near],joiners:[],total:near};
+  /* AILISI stock build: exactly n panels of one stock width + (n-1) joiners.
+     All dimensions come from the client's spec — nothing invented. */
+  function recalc(){
+    state.w = Math.round((state.pw * state.n + 0.10 * Math.max(0, state.n - 1)) * 100) / 100;
   }
-  function panels(){ return stockSplit(state.w).panels.length; }
-  function joiners(){ return stockSplit(state.w).joiners.length; }
-  function panelW(){ return stockSplit(state.w).panels[0]; }
-  function panelList(){ return stockSplit(state.w).panels.map(function(x){return Math.round(x*100)+' cm';}).join(' + '); }
+  function panels(){ return state.n; }
+  function joiners(){ return Math.max(0, state.n - 1); }
+  function panelW(){ return state.pw; }
+  function panelList(){ return Math.round(state.pw * 100) + ' cm' + (state.n > 1 ? ' × ' + state.n : ''); }
   function m2(){ return (state.w * state.h); }
+  recalc();
 
   function drawElev(){
     var n = panels(), pw = panelW();
@@ -336,7 +337,9 @@
 
     g += '<line x1="26" y1="' + (base + 5) + '" x2="596" y2="' + (base + 5) + '" stroke="#ded8ca" stroke-width="1"/>';
 
-    var sp = stockSplit(state.w), px = [], acc = left;
+    var _pw = [], _jw = [];
+    for (var _i = 0; _i < state.n; _i++) { _pw.push(state.pw); if (_i < state.n - 1) _jw.push(0.10); }
+    var sp = { panels: _pw, joiners: _jw }, px = [], acc = left;
     sp.panels.forEach(function(pw, i){
       var xw = pw * s;
       px.push([acc + xw / 2, xw]);
@@ -390,20 +393,33 @@
     document.getElementById('sSpace').textContent  = zh() ? NAMES.space[state.space][1] : NAMES.space[state.space][0];
     document.getElementById('sOpening').textContent = state.w.toFixed(2) + ' × ' + state.h.toFixed(2) + ' m';
     document.getElementById('sPanelW').textContent = panelList();
-    document.getElementById('sJoiners').textContent = joiners() ? stockSplit(state.w).joiners.map(function(x){return Math.round(x*100);}).join(' + ') + ' × 210 cm' : 'none';
+    document.getElementById('sJoiners').textContent = joiners() ? joiners() + ' × 10 × 210 cm' : 'none';
     document.getElementById('sFilm').textContent   = zh() ? NAMES.film[state.film][1] : NAMES.film[state.film][0];
     document.getElementById('sColour').textContent = zh() ? NAMES.colour[state.colour][1] : NAMES.colour[state.colour][0];
     document.getElementById('sMount').textContent  = zh() ? NAMES.mount[state.mount][1] : NAMES.mount[state.mount][0];
     document.getElementById('sPanels').textContent = n;
     document.getElementById('oW').textContent = state.w.toFixed(2) + ' m';
     document.getElementById('oH').textContent = state.h.toFixed(2) + ' m';
-    document.getElementById('rW').value = state.w;
-    document.getElementById('rH').value = state.h;
     drawElev();
   }
 
-  document.getElementById('rW').addEventListener('input', function(){ state.w = parseFloat(this.value); render(); });
-  document.getElementById('rH').addEventListener('input', function(){ state.h = parseFloat(this.value); render(); });
+  /* stock-size selectors — only AILISI's real sizes can be chosen */
+  function bindStock(groupId, key, cast){
+    var group = document.getElementById(groupId);
+    if (!group) return;
+    group.querySelectorAll('.chip').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        group.querySelectorAll('.chip').forEach(function(b){ b.classList.remove('on'); });
+        btn.classList.add('on');
+        state[key] = cast(btn.getAttribute('data-' + key));
+        recalc();
+        render();
+      });
+    });
+  }
+  bindStock('dropChips',  'h',  parseFloat);
+  bindStock('widthChips', 'pw', parseFloat);
+  bindStock('countChips', 'n',  parseInt);
 
   document.querySelectorAll('.chips[data-group]').forEach(function(group){
     var key = group.getAttribute('data-group');
@@ -411,10 +427,6 @@
       btn.addEventListener('click', function(){
         group.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b === btn); });
         state[key] = btn.getAttribute('data-val');
-        if (key === 'space'){
-          state.w = parseFloat(btn.getAttribute('data-w')) || state.w;
-          state.h = parseFloat(btn.getAttribute('data-h')) || state.h;
-        }
         render();
       });
     });
@@ -432,7 +444,7 @@
     L.push('Space: ' + NAMES.space[state.space][0]);
     L.push('Opening: ' + state.w.toFixed(2) + ' m wide × ' + state.h.toFixed(2) + ' m drop (' + m2().toFixed(2) + ' m²)');
     L.push('Panels: ' + n + ' × [' + panelList() + '] (AILISI stock widths)');
-    L.push('Zip joiners: ' + (joiners() ? stockSplit(state.w).joiners.map(function(x){return Math.round(x*100);}).join(' + ') + ' × 210 cm' : 'none'));
+    L.push('Zip joiners: ' + (joiners() ? joiners() + ' × 10 × 210 cm' : 'none'));
     L.push('Film: ' + NAMES.film[state.film][0]);
     L.push('Finish: ' + NAMES.colour[state.colour][0]);
     L.push('Fixing: ' + NAMES.mount[state.mount][0]);
