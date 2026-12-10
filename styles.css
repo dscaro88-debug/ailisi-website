@@ -920,3 +920,26 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .card-swatches span{display:inline-flex;align-items:center;gap:6px}
 .card-swatches i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:block}
 .card-swatches em{font-style:normal;font-size:11px;letter-spacing:.4px;color:var(--muted)}
+
+/* install details: in-the-box / tools / dimensions / safety */
+.install-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+.id-block{background:var(--midnight-deep);padding:clamp(18px,2.4vw,30px)}
+.id-block .caps{color:var(--gold);margin-bottom:12px}
+.id-list{list-style:none;margin:0;padding:0}
+.id-list li{font-size:13px;line-height:1.55;color:rgba(255,255,255,.8);padding:6px 0 6px 18px;position:relative;border-bottom:1px solid rgba(255,255,255,.07)}
+.id-list li:last-child{border-bottom:0}
+.id-list li:before{content:'';position:absolute;left:0;top:13px;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.id-warn .id-list li:before{background:#e09a5a}
+.id-warn .caps{color:#e09a5a}
+@media(max-width:767px){.install-details{grid-template-columns:1fr}}
+
+/* carton details on products page */
+.cd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(0,0,0,.08)}
+.cd-item{background:var(--paper-2);padding:clamp(18px,2.4vw,28px)}
+.cd-item .caps{margin-bottom:10px}
+.cd-text{font-size:13.5px;line-height:1.62;color:var(--muted);margin:0}
+.cd-swatches{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.cd-swatches span{display:inline-flex;align-items:center;gap:6px}
+.cd-swatches i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:block}
+.cd-swatches em{font-style:normal;font-size:12px;color:var(--midnight-deep);font-weight:600}
+@media(max-width:767px){.cd-grid{grid-template-columns:1fr}}
