@@ -118,9 +118,9 @@ function init() {
   const FRAME_EN = { anthracite: 'Anthracite', black: 'Black', white: 'White' };
   const FRAME_ZH = { anthracite: '深灰', black: '黑色', white: '白色' };
   const FILMS = { clear: { color: 0xf7fcff, opacity: 1, en: 'Clear PVC', zh: '透明 PVC' },
-                  brown: { color: 0x5a5f63, opacity: 0.55, en: 'Charcoal PVC', zh: '炭灰 PVC' } };
+                  brown: { color: 0x5a5f63, opacity: 0.55, en: 'Charcoal PVC', zh: '茶色 PVC' } };
   const FILM_EN = { clear: 'Clear', brown: 'Charcoal' };
-  const FILM_ZH = { clear: '透明', brown: '炭灰' };
+  const FILM_ZH = { clear: '透明', brown: '茶色' };
 
   /* A/B comparison + take-off action elements */
   const abEl = document.getElementById('vab');
