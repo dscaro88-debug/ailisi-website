@@ -83,7 +83,7 @@ function init() {
       en: 'Poolside enclosure', zh: '泳池实景',
       img: 'assets/media/scene-pool-original.webp', iw: 1500, ih: 1000,
       quad: { x0: 0.190, y0: 0.310, x1: 0.753, y1: 0.520 },
-      focus: { x: 0.470, y: 0.415 }, zoom: 1.10, drop: 2.20,
+      focus: { x: 0.470, y: 0.415 }, zoom: 1.10, drop: 2.40,
       key: 0xfff2dc, keyI: 3.6, hemiI: 0.55, rimI: 0.50, exp: 1.00,
       photoOnly: true
     },
@@ -99,7 +99,7 @@ function init() {
       en: 'Garden gazebo', zh: '花园凉亭',
       img: 'assets/media/g04_gazebo_warm.webp', iw: 1600, ih: 1067,
       quad: { x0: 0.237, y0: 0.300, x1: 0.786, y1: 0.868 },
-      focus: { x: 0.512, y: 0.590 }, zoom: 1.10, drop: 2.35,
+      focus: { x: 0.512, y: 0.590 }, zoom: 1.10, drop: 2.40,
       key: 0xffcf9a, keyI: 3.2, hemiI: 0.40, rimI: 0.45, exp: 0.98,
       hideFrame: true
     },
@@ -107,13 +107,13 @@ function init() {
       en: 'Evening', zh: '夜间外摆',
       img: 'assets/media/g12_evening_gazebo.webp', iw: 1600, ih: 1068,
       quad: { x0: 0.190, y0: 0.293, x1: 0.684, y1: 0.784 },
-      focus: { x: 0.437, y: 0.560 }, zoom: 1.12, drop: 2.30,
+      focus: { x: 0.437, y: 0.560 }, zoom: 1.12, drop: 2.40,
       key: 0xffb877, keyI: 2.6, hemiI: 0.28, rimI: 0.40, exp: 0.95,
       hideFrame: true
     }
   };
 
-  const state = { w: 5.3, drop: 2.4, colour: 'anthracite', film: 'clear', scene: 'terrace' };
+  const state = { w: 3.9, drop: 2.4, colour: 'anthracite', film: 'clear', scene: 'terrace' };
   const COLOURS = { anthracite: 0x232a33, black: 0x15161a, white: 0xe8e5dc };
   const FRAME_EN = { anthracite: 'Anthracite', black: 'Black', white: 'White' };
   const FRAME_ZH = { anthracite: '深灰', black: '黑色', white: '白色' };

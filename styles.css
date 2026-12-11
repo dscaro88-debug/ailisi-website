@@ -960,3 +960,7 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .product-cards .card-link{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
 .product-cards .card img{height:clamp(340px,38vw,480px);object-fit:contain;object-position:center;background:var(--paper)}
 .product-cards .card:hover img{transform:scale(1.02);transition:transform .5s var(--ease)}
+
+/* 4 system parts incl. mesh door curtain */
+.parts-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.parts-grid{grid-template-columns:repeat(2,1fr)}}
