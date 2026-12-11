@@ -274,9 +274,14 @@ function init() {
     matGlass.envMapIntensity = 0.9;
   }
 
+  /* rolled hem material — follows the film colour (black on clear, tea on charcoal) */
+  const matHem = new THREE.MeshStandardMaterial({ color: 0x14181d, roughness: 0.82, metalness: 0.05 });
+  const matStrap = new THREE.MeshStandardMaterial({ color: 0x0e1216, roughness: 0.9, metalness: 0 });
+
   function applyFilm() {
     const f = FILMS[state.film] || FILMS.clear;
     matGlass.color.setHex(f.color);
+    matHem.color.setHex(state.film === 'brown' ? 0x2a1a18 : 0x14181d);
     if (W() < 640) matGlass.opacity = 0.10 * f.opacity;
     else {
       /* transmission stays physical; tint comes from colour + attenuation */
@@ -372,9 +377,20 @@ function init() {
       root.add(beam);
     }
 
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(state.w + 0.14, 0.04, 0.11), matFrame);
-    rail.position.set(0, 0.03, 0.07);
-    root.add(rail);
+    /* weighted hem — the real product is the PVC rolled into a dark bundle
+       held by two tie straps (not a bare metal rail) */
+    const hem = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, state.w + 0.10, 16), matHem);
+    hem.rotation.z = Math.PI / 2;
+    hem.position.set(0, 0.045, 0.075);
+    root.add(hem);
+    /* two black tie loops hanging from the rolled hem */
+    [-1, 1].forEach((s) => {
+      const x = s * (state.w / 2 - 0.06);
+      const loop = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.014, 8, 20), matStrap);
+      loop.position.set(x, 0.02, 0.11);
+      loop.rotation.y = Math.PI / 2;
+      root.add(loop);
+    });
 
     /* posts at each panel boundary (real widths, not even split) */
     if (!hideFrame) {
