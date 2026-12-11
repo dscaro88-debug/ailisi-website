@@ -964,3 +964,11 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 /* 4 system parts incl. mesh door curtain */
 .parts-grid{grid-template-columns:repeat(4,1fr)}
 @media(max-width:900px){.parts-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* modular 4-6 point cards on system page */
+.mod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(0,0,0,.09);border:1px solid rgba(0,0,0,.09)}
+.mod-item{background:var(--paper-2);padding:clamp(16px,2vw,24px)}
+.mod-item b{display:block;font-size:14px;font-weight:700;color:var(--midnight-deep);letter-spacing:.02em;margin-bottom:8px}
+.mod-item p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+@media(max-width:900px){.mod-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.mod-grid{grid-template-columns:1fr}}
