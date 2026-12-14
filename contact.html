@@ -6,7 +6,7 @@
 <title>Contact — AILISI Clear PVC Blinds</title>
 <meta name="description" content="Send the opening, the quantity and the port. Get a panel split, a price and a lead time from the factory in Jinhua, China.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=20261211h">
+<link rel="stylesheet" href="styles.css?v=20261214a">
 </head>
 <body>
 
@@ -162,6 +162,22 @@
                 <option data-en="Other" data-zh="其他">Other</option>
               </select>
             </div>
+            <div class="field">
+              <label for="fWidth" data-en="Opening width (m)" data-zh="开口宽度（米）">Opening width (m)</label>
+              <input id="fWidth" type="text" inputmode="decimal" placeholder="e.g. 4.8">
+            </div>
+            <div class="field">
+              <label for="fDrop" data-en="Drop / height (m)" data-zh="帘高（米）">Drop / height (m)</label>
+              <input id="fDrop" type="text" inputmode="decimal" placeholder="e.g. 2.4">
+            </div>
+            <div class="field">
+              <label for="fQty" data-en="Quantity (sets)" data-zh="数量（套）">Quantity (sets)</label>
+              <input id="fQty" type="text" inputmode="numeric" placeholder="e.g. 6">
+            </div>
+            <div class="field">
+              <label for="fPort" data-en="Destination port" data-zh="目的港">Destination port</label>
+              <input id="fPort" type="text" placeholder="e.g. Melbourne">
+            </div>
             <div class="field full">
               <label for="fMsg" data-en="Your message (English) *" data-zh="留言（英文）*">Your message (English) <em>*</em></label>
               <textarea id="fMsg" required oninput="queueTranslate()" placeholder="e.g. 4.8 m wide x 2.1 m drop, 6 sets, shipped to Melbourne."></textarea>
@@ -248,6 +264,6 @@
 </footer>
 
 <div id="toast"></div>
-<script src="app.js?v=20261211h"></script>
+<script src="app.js?v=20261214a"></script>
 </body>
 </html>

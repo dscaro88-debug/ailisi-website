@@ -106,7 +106,14 @@ async function submitInquiry(e){
   }
   var co = ((document.getElementById('fCompany') || {}).value || '').trim();
   var ct = ((document.getElementById('fCountry') || {}).value || '').trim();
+  var fw = ((document.getElementById('fWidth') || {}).value || '').trim();
+  var fd = ((document.getElementById('fDrop')  || {}).value || '').trim();
+  var fq = ((document.getElementById('fQty')   || {}).value || '').trim();
+  var fp = ((document.getElementById('fPort')  || {}).value || '').trim();
+  var spec = ['Opening width: ' + (fw || '-') + ' m', 'Drop / height: ' + (fd || '-') + ' m',
+              'Quantity: ' + (fq || '-') + ' sets', 'Destination port: ' + (fp || '-')].join('\n');
   var mailBody = 'Name: ' + n + '\nEmail: ' + em + '\nCompany: ' + co + '\nCountry: ' + ct +
+    '\n\n--- Quote details ---\n' + spec +
     '\n\n--- English original ---\n' + m +
     '\n\n--- Chinese translation (auto) ---\n' + (currentZh || '(not available)');
 
@@ -115,7 +122,7 @@ async function submitInquiry(e){
     var r = await fetch('/api/enquiry', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name:n, email:em, company:co, country:ct, message:m, zh:currentZh || '' })
+      body: JSON.stringify({ name:n, email:em, company:co, country:ct, message:'[Quote details]\n'+spec+'\n\n'+m, zh:currentZh || '' })
     });
     var j = await r.json();
     if (!r.ok || !j.ok) throw new Error(j.msg || 'submit_failed');
