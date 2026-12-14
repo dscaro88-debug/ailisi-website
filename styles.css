@@ -987,3 +987,6 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .product-cards.cards-3 .card img{height:clamp(320px,34vw,460px);object-fit:contain;background:var(--paper)}
 @media(max-width:1023px){.cards.cards-3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.cards.cards-3{grid-template-columns:1fr}}
+
+/* fix: 3 product cards must stay 3 columns at tablet-landscape width (1024-1279px) */
+@media(min-width:1024px) and (max-width:1279px){.cards.cards-3{grid-template-columns:repeat(3,1fr)}}
