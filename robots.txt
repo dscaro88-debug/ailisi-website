@@ -1,0 +1,6 @@
+# AILISI — allow search engines and AI assistants to crawl this site
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://ailisi.aibestsales.com/sitemap.xml
