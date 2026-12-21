@@ -434,7 +434,9 @@ function init() {
         film.add(zip);
       });
 
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(pw - 0.09, 0.04, 0.02), matZip);
+      /* bottom hem drawn full panel width so adjacent panels meet at the join
+         (no visible gap between weighted hems at the seam) */
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.005, 0.04, 0.02), matZip);
       bar.position.set(cx, -drop + 0.03, 0.016);
       film.add(bar);
 
@@ -1032,8 +1034,8 @@ function init() {
       [L('Frame finish', '边框颜色'), esc(zh ? FRAME_ZH[state.colour] : FRAME_EN[state.colour])],
       [L('Scene', '场景'), esc(zh ? sc.zh : sc.en)],
       [L('Film', '膜材'), (zh ? FILMS[state.film].zh : FILMS[state.film].en) + ' — ' +
-        L('0.75 mm, UV stabilised, welded zip edge both sides.',
-          '0.75 毫米，抗紫外线，两侧焊接拉链边。')]
+        L('0.7 mm, UV stabilised, welded zip edge both sides.',
+          '0.7 毫米，抗紫外线，两侧焊接拉链边。')]
     ];
 
     const now = new Date();
