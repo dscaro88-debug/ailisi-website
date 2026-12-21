@@ -719,7 +719,7 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 .hot.on{display:block}
 
 /* scene strip sits between the stage and the control bar */
-.vscene{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-top:0}
+.vscene{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-top:0}
 .vs{position:relative;height:76px;padding:0;border:0;background:#08131f;cursor:pointer;overflow:hidden;display:block}
 .vs img{width:100%;height:100%;object-fit:cover;opacity:.5;transition:opacity .25s,transform .5s var(--ease);display:block}
 .vs span{position:absolute;left:0;right:0;bottom:0;padding:6px 9px 7px;text-align:left;font-size:9.5px;font-weight:800;letter-spacing:1.4px;font-variant:all-small-caps;color:#fff;background:linear-gradient(0deg,rgba(0,11,23,.92),rgba(0,11,23,0))}
