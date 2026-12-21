@@ -999,3 +999,6 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 /* system page hero: solid green field, no photo */
 .phero.phero-green{background:linear-gradient(135deg,#2f5d4e 0%,#3d7259 55%,#4a8763 100%)}
 .phero.phero-green .hero-shade{display:none}
+
+/* system page hero: grassland photo with green-dark overlay for readable text */
+.phero.phero-grass .hero-shade{background:linear-gradient(90deg,rgba(16,40,30,.82) 0%,rgba(16,40,30,.55) 55%,rgba(16,40,30,.30) 100%)!important}
