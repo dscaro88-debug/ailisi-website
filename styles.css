@@ -1002,3 +1002,7 @@ input[type=range]:focus-visible{outline:1px solid var(--gold);outline-offset:6px
 
 /* system page hero: grassland photo with green-dark overlay for readable text */
 .phero.phero-grass .hero-shade{background:linear-gradient(90deg,rgba(16,40,30,.82) 0%,rgba(16,40,30,.55) 55%,rgba(16,40,30,.30) 100%)!important}
+
+/* compact teaser: halve the height for the system banner */
+.teaser.teaser-sm .teaser-in{min-height:clamp(200px,24vw,320px);padding-top:70px}
+.teaser.teaser-sm .xl{font-size:clamp(36px,4.4vw,72px)}
