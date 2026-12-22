@@ -434,10 +434,15 @@ function init() {
         film.add(zip);
       });
 
-      /* bottom hem drawn full panel width so adjacent panels meet at the join
-         (no visible gap between weighted hems at the seam) */
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(pw + 0.005, 0.04, 0.02), matZip);
-      bar.position.set(cx, -drop + 0.03, 0.016);
+      /* Bottom hem reaches HALFWAY INTO THE JOINER GAP on both sides, so
+         neighbouring hems meet exactly at the middle of the seam — no gap.
+         (joiners[i] is the gap AFTER panel i; joiners[i-1] is the gap BEFORE it) */
+      const gapL = i > 0 ? (split.joiners[i - 1] || 0) : 0;
+      const gapR = split.joiners[i] || 0;
+      const barW = pw + gapL / 2 + gapR / 2 + 0.012;
+      const barCx = cx + (gapR - gapL) / 4;
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(barW, 0.04, 0.02), matZip);
+      bar.position.set(barCx, -drop + 0.03, 0.016);
       film.add(bar);
 
       /* rolled-up bundle at the top — grows as the film winds on */
