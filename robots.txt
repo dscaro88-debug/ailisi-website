@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://ailisi.aibestsales.com/sitemap.xml
+Sitemap: https://ailisi2007.com/sitemap.xml
